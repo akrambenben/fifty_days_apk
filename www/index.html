@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050609">
+<title>50 DAYS WITH HER — DEFINITIVE EDITION</title>
+
+<style>
+:root{
+ --bg:#050609;
+ --panel:rgba(9,10,17,.94);
+ --rose:#e8a6b1;
+ --red:#a92e45;
+ --line:rgba(235,165,176,.25);
+ --white:#f6eff1;
+ --muted:#b9aeb2;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+ margin:0;width:100%;height:100%;
+ overflow:hidden;background:var(--bg);
+ color:var(--white);font-family:Tahoma,Arial,sans-serif;
+}
+button{font:inherit;cursor:pointer}
+.hide{display:none!important}
+
+#game{
+ position:relative;width:100%;height:100vh;height:100dvh;
+ overflow:hidden;isolation:isolate;background:#050609;
+}
+
+/* المشهد */
+#visual{position:absolute;inset:0;background:#10121b;z-index:0}
+#background{
+ position:absolute;inset:0;width:100%;height:100%;
+ object-fit:cover;opacity:0;
+ filter:brightness(.62) contrast(1.15) saturate(.75);
+ transform:scale(1.12);
+ transition:opacity 1.2s,transform 8s,filter 1s;
+}
+#background.show{opacity:1;transform:scale(1.03)}
+#visual:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:
+ linear-gradient(0deg,#030408 0%,transparent 55%,#03040866),
+ radial-gradient(ellipse,transparent 28%,#000d 100%);
+}
+#mist{
+ position:absolute;inset:-30%;z-index:2;pointer-events:none;
+ background:linear-gradient(100deg,transparent,#ffffff0b,transparent);
+ animation:fog 14s ease-in-out infinite alternate;
+}
+@keyframes fog{
+ from{transform:translateX(-12%);opacity:.2}
+ to{transform:translateX(12%);opacity:.8}
+}
+#grain{
+ position:absolute;inset:0;z-index:3;pointer-events:none;
+ opacity:.1;
+ background:repeating-linear-gradient(
+ 0deg,transparent 0 3px,#000 3px 4px);
+}
+#redLight{
+ position:absolute;inset:0;z-index:4;pointer-events:none;
+ opacity:0;box-shadow:inset 0 0 130px #b0003066;
+}
+#game.paranoia #redLight{
+ opacity:1;animation:redPulse 2s infinite;
+}
+@keyframes redPulse{50%{opacity:.85}}
+
+/* شاشة البداية */
+#titleScreen{
+ position:absolute;inset:0;z-index:30;
+ display:flex;align-items:center;justify-content:center;
+ padding:22px;overflow-y:auto;text-align:center;
+ background:linear-gradient(#03040888,#030408ed),
+ url("images/forest.jpg") center/cover;
+}
+.titleCard{
+ width:min(100%,460px);padding:32px 24px;
+ border:1px solid var(--line);border-radius:24px;
+ background:#090a11e8;backdrop-filter:blur(18px);
+ box-shadow:0 25px 80px #000c;
+}
+.eyebrow{font-size:10px;letter-spacing:4px;color:var(--rose)}
+#titleScreen h1{
+ font-size:clamp(34px,10vw,57px);line-height:1.15;
+ letter-spacing:3px;margin:20px 0;
+ text-shadow:0 0 35px #a82d43;
+}
+#titleScreen p{font-size:13px;line-height:2;color:var(--muted)}
+.start{
+ width:100%;padding:15px;margin-top:10px;
+ border:1px solid #bd6979;border-radius:12px;
+ background:linear-gradient(120deg,#873143,#481925);
+ color:white;
+}
+.start.secondary{background:#21151a;border-color:#663440}
+
+/* الشريط العلوي */
+#top{
+ position:absolute;z-index:12;
+ top:calc(12px + env(safe-area-inset-top));
+ left:12px;right:12px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:8px;pointer-events:none;
+}
+.hudLeft{display:flex;gap:6px;flex-wrap:wrap}
+.pill{
+ padding:9px 12px;border:1px solid var(--line);
+ border-radius:10px;background:#080a10dd;
+ color:#f0d4da;font-size:10px;
+}
+.controls{display:flex;gap:5px;pointer-events:auto}
+.controls button{
+ width:39px;height:39px;border:1px solid var(--line);
+ border-radius:11px;background:#080a10dd;color:white;
+}
+#progress{
+ position:absolute;z-index:12;
+ top:calc(62px + env(safe-area-inset-top));
+ left:14px;right:14px;height:3px;
+ background:#ffffff20;border-radius:4px;overflow:hidden;
+}
+#progressFill{
+ height:100%;width:0;
+ background:linear-gradient(90deg,#823044,#f2b8c1);
+ transition:width .5s;
+}
+#sceneLabel{
+ position:absolute;z-index:8;
+ top:calc(79px + env(safe-area-inset-top));
+ right:15px;padding:7px 10px;
+ border-right:2px solid var(--rose);
+ background:#080a10a8;border-radius:7px;
+ font-size:10px;color:#f1dce0;
+}
+
+/* صندوق القصة */
+#bottom{
+ position:absolute;z-index:10;
+ bottom:calc(10px + env(safe-area-inset-bottom));
+ left:10px;right:10px;
+ max-height:70%;overflow-y:auto;
+ padding:18px 16px;
+ border:1px solid var(--line);border-radius:21px;
+ background:linear-gradient(160deg,#10111aeF,#05060bf7);
+ backdrop-filter:blur(22px);
+ box-shadow:0 18px 60px #000c;
+}
+#speakerRow{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:8px;margin-bottom:12px;
+}
+#speaker{font-size:11px;letter-spacing:1.5px;color:var(--rose)}
+#speaker:before{
+ content:"●";font-size:8px;margin-left:8px;
+ text-shadow:0 0 10px var(--rose);
+}
+#phaseBadge,#threadTag{
+ padding:5px 8px;border-radius:20px;
+ font-size:9px;background:#ffffff0c;
+ border:1px solid #ffffff20;color:#e9c6cc;
+}
+#dialogue{
+ min-height:75px;white-space:pre-line;
+ font-size:clamp(15px,4vw,18px);
+ line-height:2.1;color:#f6eff1;
+}
+#continue{
+ padding:9px 0;color:var(--rose);
+ font-size:11px;text-align:left;
+}
+#choices{display:grid;gap:9px;margin-top:10px}
+.choice{
+ width:100%;min-height:52px;padding:12px;
+ display:flex;align-items:center;gap:10px;
+ text-align:right;line-height:1.8;color:white;
+ border:1px solid #d78a9944;border-radius:13px;
+ background:linear-gradient(110deg,#42202b,#101019);
+}
+.choice:before{
+ content:attr(data-number);
+ flex:0 0 26px;height:26px;
+ display:grid;place-items:center;
+ border:1px solid #d78a9955;
+ border-radius:8px;color:var(--rose);
+}
+.choice:after{content:"↙";margin-right:auto;color:var(--rose)}
+.choice:active{transform:scale(.985);background:#552735}
+#impactNote{
+ margin-top:12px;padding:11px;
+ border-right:2px solid var(--rose);
+ border-radius:8px;background:#ffffff09;
+ font-size:12px;line-height:1.8;color:#e9cbd1;
+}
+#nextDayBtn{
+ width:100%;padding:14px;margin-top:13px;
+ border:1px solid #d27b8b;border-radius:12px;
+ color:white;background:linear-gradient(120deg,#843143,#481923);
+}
+
+/* السجل */
+#dossierPanel{
+ position:absolute;z-index:25;
+ top:calc(75px + env(safe-area-inset-top));
+ left:12px;width:min(380px,calc(100% - 24px));
+ max-height:62vh;overflow-y:auto;
+ padding:15px;border:1px solid var(--line);
+ border-radius:18px;background:#0a0b12f7;
+ box-shadow:0 20px 60px #000d;
+}
+.statsGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.statBox{
+ padding:10px;background:#17131b;
+ border:1px solid #ffffff12;border-radius:11px;
+ font-size:11px;
+}
+.statBox b{display:block;color:var(--rose);font-size:17px;margin-top:5px}
+.barWrap{height:5px;margin-top:7px;background:#ffffff15;border-radius:5px}
+.barFill{height:100%;background:#d77e91;width:0;transition:width .4s}
+#memoryTags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.memTag{
+ padding:5px 8px;background:#371923;
+ border:1px solid #bd718155;border-radius:20px;
+ font-size:10px;color:#f0c4cc;
+}
+.logItem{
+ padding:9px;margin-bottom:7px;background:#12121a;
+ border-right:2px solid var(--red);
+ font-size:11px;line-height:1.8;
+}
+
+/* الإعدادات */
+#soundPanel{
+ position:absolute;inset:0;z-index:35;
+ display:flex;align-items:center;justify-content:center;
+ padding:20px;background:#000d;
+}
+.panel{
+ width:100%;max-width:380px;padding:22px;
+ border:1px solid #8c4754;border-radius:17px;
+ background:#15121a;
+}
+.panel h3{color:var(--rose)}
+.panel label{display:block;margin:18px 0;font-size:13px}
+.panel input{width:100%;accent-color:#bc596c;margin-top:10px}
+.panel button{
+ padding:12px 22px;border:0;border-radius:9px;
+ background:#743040;color:white;
+}
+
+/* السينما والنهاية */
+#cinematic{
+ position:absolute;inset:0;z-index:20;
+ display:flex;align-items:center;justify-content:center;
+ padding:25px;text-align:center;
+ background:#000;opacity:0;pointer-events:none;
+ transition:opacity .6s;
+}
+#cinematic.active{opacity:.88}
+#cinematicText{font-size:22px;line-height:2}
+#endingOverlay{
+ position:absolute;inset:0;z-index:40;
+ display:flex;align-items:center;justify-content:center;
+ padding:20px;background:#030408f5;text-align:center;
+}
+.endCard{
+ width:min(100%,460px);padding:25px;
+ border:1px solid var(--line);border-radius:20px;
+ background:#101019;
+}
+.endCard h2{color:var(--rose)}
+.endCard p{line-height:2;color:#ddd}
+.endMetrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.endMetrics div{padding:10px;background:#201721;border-radius:10px;font-size:11px}
+.endCard button{
+ padding:13px 24px;margin-top:15px;
+ border:1px solid #c47785;border-radius:10px;
+ background:#763040;color:white;
+}
+.shake{animation:shake .4s}
+@keyframes shake{
+ 25%{transform:translate(-5px,2px)}
+ 50%{transform:translate(5px,-2px)}
+ 75%{transform:translate(-3px,-1px)}
+}
+@media(min-width:700px){
+ #bottom{left:auto;right:25px;bottom:25px;width:min(540px,48%);max-height:75%;padding:25px}
+ #top{left:25px;right:25px}
+}
+</style>
+</head>
+
+<body>
+<div id="game">
+
+ <div id="visual">
+  <img id="background" src="" alt="مشهد القصة">
+  <div id="mist"></div>
+  <div id="grain"></div>
+  <div id="redLight"></div>
+ </div>
+
+ <div id="top">
+  <div class="hudLeft">
+   <div class="pill" id="day">DAY 01 / 50</div>
+   <div class="pill" id="threatBadge">هدوء حذر</div>
+  </div>
+  <div class="controls">
+   <button onclick="toggleDossier()">☰</button>
+   <button onclick="toggleMute()" id="muteBtn">♫</button>
+   <button onclick="openSound()">⚙</button>
+   <button onclick="saveAndTitle()">▣</button>
+  </div>
+ </div>
+
+ <div id="progress"><div id="progressFill"></div></div>
+ <div id="sceneLabel">DAY 01 · THE FOREST</div>
+
+ <div id="dossierPanel" class="hide">
+  <h3 style="color:#e8a6b1">ذاكرة الرحلة</h3>
+  <div class="statsGrid">
+   <div class="statBox">الثقة<b id="statTrust">0</b><div class="barWrap"><div id="barTrust" class="barFill"></div></div></div>
+   <div class="statBox">الشك<b id="statSuspicion">0</b><div class="barWrap"><div id="barSuspicion" class="barFill"></div></div></div>
+   <div class="statBox">الأدلة<b id="statClues">0</b><div class="barWrap"><div id="barClues" class="barFill"></div></div></div>
+   <div class="statBox">الأسرار<b id="statSecrets">0</b><div class="barWrap"><div id="barSecrets" class="barFill"></div></div></div>
+  </div>
+  <div id="memoryTags"></div>
+  <div id="secretsList" style="font-size:11px;color:#e8a6b1"></div>
+  <h4 style="color:#d8b3bb">سجل القرارات</h4>
+  <div id="historyList"></div>
+ </div>
+
+ <div id="bottom">
+  <div id="speakerRow">
+   <div id="speaker">THE STORY</div>
+   <div style="display:flex;gap:5px">
+    <span id="threadTag">مسار العائلة</span>
+    <span id="phaseBadge">حدث اليوم</span>
+   </div>
+  </div>
+  <div id="dialogue"></div>
+  <div id="impactNote" class="hide"></div>
+  <div id="continue" onclick="finishText()">▼ اضغط لإكمال النص</div>
+  <div id="choices"></div>
+  <button id="nextDayBtn" class="hide" onclick="advanceDay()">انتقل إلى اليوم التالي</button>
+ </div>
+
+ <div id="cinematic"><div id="cinematicText"></div></div>
+
+ <div id="titleScreen">
+  <div class="titleCard">
+   <div class="eyebrow">DEFINITIVE EDITION · 2026</div>
+   <h1>50 DAYS<br>WITH HER</h1>
+   <p>
+    خمسون يوماً في غابة لا تظهر على الخرائط.<br>
+    فتاة تعرف اسمك، وعائلة لا تعرف أين اختفت.<br>
+    هل يمكنك التمييز بين الذكريات والحقيقة؟
+   </p>
+   <button class="start" onclick="startGame(false)">ابدأ رحلة جديدة</button>
+   <button class="start secondary" id="continueBtn" onclick="startGame(true)">متابعة الرحلة</button>
+   <p style="font-size:10px">EVERY CHOICE HAS A MEMORY</p>
+  </div>
+ </div>
+
+ <div id="soundPanel" class="hide">
+  <div class="panel">
+   <h3>إعدادات الصوت</h3>
+   <label>الصوت العام<input id="master" type="range" min="0" max="1" step=".05" value=".8"></label>
+   <label>الموسيقى<input id="musicVol" type="range" min="0" max="1" step=".05" value=".55"></label>
+   <label>المؤثرات<input id="effectVol" type="range" min="0" max="1" step=".05" value=".8"></label>
+   <button onclick="closeSound()">حفظ وإغلاق</button>
+  </div>
+ </div>
+
+ <div id="endingOverlay" class="hide">
+  <div class="endCard">
+   <h2 id="endingTitle">THE END</h2>
+   <p id="endingMessage"></p>
+   <div class="endMetrics">
+    <div>الثقة<br><b id="endTrust">0</b></div>
+    <div>الشك<br><b id="endSuspicion">0</b></div>
+    <div>الأدلة<br><b id="endClues">0</b></div>
+   </div>
+   <button onclick="resetGame()">العودة إلى البداية</button>
+  </div>
+ </div>
+</div>
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const SAVE_KEY = "50DAYS_DEFINITIVE_V7";
+
+let current = 0;
+let started = false;
+let typing = false;
+let muted = false;
+let timer = null;
+let fullText = "";
+let textIndex = 0;
+let pendingNextDay = null;
+let phase = "scene";
+
+let trust = 0;
+let suspicion = 0;
+let clues = 0;
+let suspicionStreak = 0;
+
+let memories = [];
+let choiceHistory = [];
+let unlockedSecrets = [];
+let completedDays = [];
+let storyFlags = {};
+
+let audioContext = null;
+let masterGain = null;
+let audioStarted = false;
+let cinematicTimer = null;
+
+const MEMORY_NAMES = {
+ askedForFamily:"سألت عن العائلة",
+ keptBracelet:"سوار سارة",
+ checkedTireMarks:"آثار الإطارات",
+ photoShadow:"صورة الظل",
+ compassAnomaly:"خلل البوصلة",
+ innerScratches:"خدوش المنزل",
+ coldCupNote:"الكوب البارد",
+ foundPhotograph:"الصورة القديمة",
+ heardFather:"صوت الأب",
+ discoveredArchive:"الأرشيف السري",
+ trustedLily:"وثقت بليلي",
+ questionedLily:"واجهت ليلي",
+ foundKey:"المفتاح الغامض"
+};
+
+function paranoiaLevel(){
+ const gap = suspicion - trust;
+ if(gap >= 18 || suspicionStreak >= 5) return 3;
+ if(gap >= 11 || suspicionStreak >= 3) return 2;
+ if(gap >= 5 || suspicion >= 10) return 1;
+ return 0;
+}
+
+function threadName(){
+ if(clues >= trust + 12) return "مسار التحقيق";
+ if(paranoiaLevel() >= 2) return "مسار الانهيار";
+ if(trust >= suspicion + 8) return "مسار ليلي";
+ return "مسار العائلة";
+}
+
+function updateMood(){
+ const level = paranoiaLevel();
+ $("game").classList.toggle("paranoia", level >= 2);
+ const labels = ["هدوء حذر", "توتر متصاعد", "شك خطير", "انهيار الحقيقة"];
+ $("threatBadge").textContent = labels[level];
+ $("threadTag").textContent = threadName();
+}
+
+function saveGame(){
+ try{
+  const data = {
+   current, trust, suspicion, clues, suspicionStreak,
+   memories, choiceHistory, unlockedSecrets, completedDays,
+   storyFlags
+  };
+  localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+ }catch(e){
+  console.warn("تعذر الحفظ", e);
+ }
+ updateContinueButton();
+ renderDossier();
+}
+
+function loadGame(){
+ try{
+  const raw = localStorage.getItem(SAVE_KEY);
+  if(!raw) return false;
+  const d = JSON.parse(raw);
+
+  current = Math.max(0, Math.min(49, Number(d.current) || 0));
+  trust = Number(d.trust) || 0;
+  suspicion = Number(d.suspicion) || 0;
+  clues = Number(d.clues) || 0;
+  suspicionStreak = Number(d.suspicionStreak) || 0;
+
+  memories = Array.isArray(d.memories) ? d.memories : [];
+  choiceHistory = Array.isArray(d.choiceHistory) ? d.choiceHistory : [];
+  unlockedSecrets = Array.isArray(d.unlockedSecrets) ? d.unlockedSecrets : [];
+  completedDays = Array.isArray(d.completedDays) ? d.completedDays : [];
+  storyFlags = d.storyFlags && typeof d.storyFlags === "object" ? d.storyFlags : {};
+
+  return true;
+ }catch(e){
+  return false;
+ }
+}
+
+function updateContinueButton(){
+ $("continueBtn").classList.toggle("hide", !localStorage.getItem(SAVE_KEY));
+}
+
+function resetProgress(){
+ current = 0;
+ trust = 0;
+ suspicion = 0;
+ clues = 0;
+ suspicionStreak = 0;
+ memories = [];
+ choiceHistory = [];
+ unlockedSecrets = [];
+ completedDays = [];
+ storyFlags = {};
+ saveGame();
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g, c => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+ }[c]));
+}
+
+function renderDossier(){
+ $("statTrust").textContent = trust;
+ $("statSuspicion").textContent = suspicion;
+ $("statClues").textContent = clues;
+ $("statSecrets").textContent = unlockedSecrets.length;
+
+ $("barTrust").style.width = Math.min(100, trust) + "%";
+ $("barSuspicion").style.width = Math.min(100, suspicion) + "%";
+ $("barClues").style.width = Math.min(100, clues) + "%";
+ $("barSecrets").style.width = Math.min(100, unlockedSecrets.length * 15) + "%";
+
+ $("memoryTags").innerHTML = memories.map(m =>
+  `<span class="memTag">${escapeHTML(MEMORY_NAMES[m] || m)}</span>`
+ ).join("");
+
+ $("secretsList").textContent = unlockedSecrets.length
+  ? "الأسرار: " + unlockedSecrets.join(" · ")
+  : "لم تكتشف أسراراً بعد.";
+
+ $("historyList").innerHTML = choiceHistory.slice(-12).reverse().map(item =>
+  `<div class="logItem">
+   <b>اليوم ${escapeHTML(item.day)}</b><br>
+   ${escapeHTML(item.choice)}<br>
+   <span style="color:#c7aab1">${escapeHTML(item.reaction)}</span>
+  </div>`
+ ).join("");
+}
+
+function toggleDossier(){
+ $("dossierPanel").classList.toggle("hide");
+ renderDossier();
+}
+
+function loadSceneImage(filename){
+ const img = $("background");
+ const clean = String(filename || "forest.jpg").trim();
+ const withExt = /\.[a-z0-9]+$/i.test(clean) ? clean : clean + ".jpg";
+
+ img.classList.remove("show");
+ const candidates = [
+  "images/" + withExt,
+  "./images/" + withExt
+ ];
+ let attempt = 0;
+
+ img.onerror = () => {
+  attempt++;
+  if(attempt < candidates.length){
+   img.src = candidates[attempt];
+  }else{
+   img.style.opacity = "0";
+   $("visual").style.background = "radial-gradient(ellipse,#29202c,#050609 80%)";
+  }
+ };
+
+ img.onload = () => {
+  img.style.opacity = "";
+  img.classList.add("show");
+ };
+
+ img.src = candidates[0];
+ $("sceneLabel").textContent =
+  "DAY " + String(current + 1).padStart(2, "0") + " · " +
+  withExt.replace(/\.[^.]+$/, "").toUpperCase();
+}
+
+function typeText(text, onDone){
+ clearInterval(timer);
+ fullText = String(text || "");
+ textIndex = 0;
+ typing = true;
+
+ $("dialogue").textContent = "";
+ $("choices").style.visibility = "hidden";
+ $("choices").style.pointerEvents = "none";
+ $("nextDayBtn").classList.add("hide");
+ $("continue").style.opacity = "1";
+
+ const speed = paranoiaLevel() >= 2 ? 19 : 27;
+
+ timer = setInterval(() => {
+  if(!typing) return;
+  textIndex++;
+  $("dialogue").textContent = fullText.slice(0, textIndex);
+
+  if(textIndex >= fullText.length){
+   clearInterval(timer);
+   typing = false;
+   $("continue").style.opacity = ".35";
+   if(onDone) onDone();
+  }
+ }, speed);
+
+ $("dialogue")._onDone = onDone;
+}
+
+function finishText(){
+ if(!typing) return;
+ clearInterval(timer);
+ typing = false;
+ $("dialogue").textContent = fullText;
+ $("continue").style.opacity = ".35";
+ if($("dialogue")._onDone) $("dialogue")._onDone();
+}
+
+$("dialogue").addEventListener("click", finishText);
+
+function showChoices(){
+ $("choices").style.visibility = "visible";
+ $("choices").style.pointerEvents = "auto";
+}
+
+function createAudio(){
+ if(audioContext) return;
+ const AudioCtx = window.AudioContext || window.webkitAudioContext;
+ if(!AudioCtx) return;
+
+ audioContext = new AudioCtx();
+ masterGain = audioContext.createGain();
+ masterGain.gain.value = 0;
+ masterGain.connect(audioContext.destination);
+
+ const filter = audioContext.createBiquadFilter();
+ filter.type = "lowpass";
+ filter.frequency.value = 150;
+ filter.connect(masterGain);
+
+ [43, 55, 82.4].forEach((freq, i) => {
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  osc.type = i === 1 ? "triangle" : "sine";
+  osc.frequency.value = freq;
+  gain.gain.value = i === 0 ? .055 : .018;
+  osc.connect(gain);
+  gain.connect(filter);
+  osc.start();
+ });
+}
+
+function setVolume(){
+ if(!masterGain || !audioContext) return;
+ const volume = muted ? 0 : Number($("master").value) * Number($("musicVol").value);
+ masterGain.gain.setTargetAtTime(volume, audioContext.currentTime, .3);
+}
+
+async function startAudio(){
+ try{
+  createAudio();
+  if(audioContext.state === "suspended") await audioContext.resume();
+  audioStarted = true;
+  setVolume();
+ }catch(e){}
+}
+
+function stopAudio(){
+ if(audioContext && audioContext.state === "running"){
+  audioContext.suspend().catch(() => {});
+ }
+ audioStarted = false;
+}
+
+function toggleMute(){
+ muted = !muted;
+ $("muteBtn").textContent = muted ? "×" : "♫";
+ setVolume();
+}
+
+function openSound(){ $("soundPanel").classList.remove("hide"); }
+function closeSound(){ $("soundPanel").classList.add("hide"); setVolume(); }
+
+function playEffect(type = "click"){
+ if(muted || !audioContext || !audioStarted) return;
+ try{
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  const now = audioContext.currentTime;
+  const tones = {
+   click:[180,90,.1,.09],
+   clue:[500,850,.25,.1],
+   scare:[75,32,.5,.2],
+   reveal:[240,620,.8,.12]
+  };
+  const [start, end, duration, volume] = tones[type] || tones.click;
+  osc.connect(gain);
+  gain.connect(masterGain);
+  osc.frequency.setValueAtTime(start, now);
+  osc.frequency.exponentialRampToValueAtTime(end, now + duration);
+  gain.gain.setValueAtTime(volume, now);
+  gain.gain.exponentialRampToValueAtTime(.001, now + duration);
+  osc.start(now);
+  osc.stop(now + duration + .02);
+ }catch(e){}
+}
+
+function showCinematic(message, duration = 2200){
+ clearTimeout(cinematicTimer);
+ $("cinematicText").textContent = message;
+ $("cinematic").classList.add("active");
+ cinematicTimer = setTimeout(() => {
+  $("cinematic").classList.remove("active");
+ }, duration);
+}
+
+function triggerShake(){
+ $("game").classList.remove("shake");
+ void $("game").offsetWidth;
+ $("game").classList.add("shake");
+ setTimeout(() => $("game").classList.remove("shake"), 450);
+}
+
+function startGame(resume = false){
+ clearInterval(timer);
+ if(resume){
+  if(!loadGame()) resetProgress();
+ }else{
+  resetProgress();
+ }
+ $("titleScreen").classList.add("hide");
+ $("endingOverlay").classList.add("hide");
+ started = true;
+ startAudio();
+ if(typeof renderScene === "function") renderScene();
+}
+
+function saveAndTitle(){
+ clearInterval(timer);
+ saveGame();
+ started = false;
+ typing = false;
+ stopAudio();
+ $("dossierPanel").classList.add("hide");
+ $("titleScreen").classList.remove("hide");
+}
+
+function resetGame(){
+ clearInterval(timer);
+ localStorage.removeItem(SAVE_KEY);
+ resetProgress();
+ localStorage.removeItem(SAVE_KEY);
+ updateContinueButton();
+ stopAudio();
+ started = false;
+ $("endingOverlay").classList.add("hide");
+ $("dossierPanel").classList.add("hide");
+ $("titleScreen").classList.remove("hide");
+ updateContinueButton();
+}
+
+function finishGame(){
+ clearInterval(timer);
+ typing = false;
+ started = false;
+ $("progressFill").style.width = "100%";
+ stopAudio();
+
+ const ending = typeof getEnding === "function"
+  ? getEnding()
+  : { title:"THE END", text:"انتهت الرحلة." };
+
+ $("endingTitle").textContent = ending.title;
+ $("endingMessage").textContent = ending.text;
+ $("endTrust").textContent = trust;
+ $("endSuspicion").textContent = suspicion;
+ $("endClues").textContent = clues;
+ $("endingOverlay").classList.remove("hide");
+ saveGame();
+}
+
+$("master").addEventListener("input", setVolume);
+$("musicVol").addEventListener("input", setVolume);
+$("effectVol").addEventListener("input", setVolume);
+
+document.addEventListener("keydown", e => {
+ if((e.key === " " || e.key === "Enter") && typing){
+  e.preventDefault();
+  finishText();
+ }
+ if(e.key === "Escape"){
+  $("soundPanel").classList.add("hide");
+  $("dossierPanel").classList.add("hide");
+ }
+});
+
+document.addEventListener("visibilitychange", () => {
+ if(document.hidden){
+  saveGame();
+  if(audioContext) audioContext.suspend().catch(() => {});
+ }else if(started){
+  startAudio();
+ }
+});
+
+window.addEventListener("pagehide", saveGame);
+
+updateContinueButton();
+renderDossier();
+</script>
+<script>
+"use strict";
+
+function addMemory(id){
+ if(id && !memories.includes(id)) memories.push(id);
+}
+
+function unlockSecret(name){
+ if(unlockedSecrets.includes(name)) return;
+ unlockedSecrets.push(name);
+ showCinematic("اكتشفت سراً جديداً\n" + name, 2300);
+ playEffect("reveal");
+ saveGame();
+}
+
+function checkSecrets(){
+ if(clues >= 12) unlockSecret("THE FIRST CLUES");
+ if(memories.includes("discoveredArchive")) unlockSecret("THE SECRET ARCHIVE");
+ if(memories.includes("lakePhoto")) unlockSecret("THE OTHER SIDE");
+ if(trust >= 20) unlockSecret("LILY'S TRUST");
+ if(suspicion >= 20) unlockSecret("THE DISTRUST");
+ if(memories.includes("rememberedAfterLight")) unlockSecret("THE WHITE LIGHT");
+ if(memories.includes("heardLilyConfession")) unlockSecret("LILY'S CONFESSION");
+}
+
+function getEnding(){
+ const finalChoice = storyFlags.finalChoice || "family";
+
+ if(finalChoice === "forest"){
+  return {
+   title:"THE ENDLESS FOREST",
+   text:"رفضت مغادرة الغابة. تلاشى الطريق الأبيض، وعادت الأشجار إلى أماكنها. ظهرت ليلي عند المنزل الخشبي، لكن هذه المرة لم تقل شيئاً. في الصباح التالي، كانت هناك خمسون علامة جديدة على الشجرة. لم تنتهِ الرحلة... لقد بدأت من جديد."
+  };
+ }
+ if(finalChoice === "lily" && trust >= 10){
+  return {
+   title:"THE MEMORY OF LILY",
+   text:"اخترت الاحتفاظ بذكرى ليلي. بدأ الضوء يملأ المكان، وسمعت صوت عائلتك يناديك. التفتت ليلي للمرة الأخيرة وقالت: «لا تبحث عني في الغابة. تذكر فقط أنك وجدت الطريق». ثم اختفت مع الضباب. بقيت ذكراها معك، بينما عاد العالم من حولك إلى الهدوء."
+  };
+ }
+ if(finalChoice === "truth" && clues >= 12){
+  return {
+   title:"THE TRUTH",
+   text:"تجمعت الذكريات أخيراً. لم تكن الغابة مكاناً عادياً، بل كانت الصورة التي صنعتها ذاكرتك من الخوف والانتظار والارتباك. تذكرت السيارة والضوء وأصوات عائلتك. لم تحصل على كل الإجابات، لكنك لم تعد تهرب من السؤال. فتحت عينيك على ضوء الصباح."
+  };
+ }
+ if(trust >= 15 && suspicion < 15){
+  return {
+   title:"A QUIET MORNING",
+   text:"وثقت بليلي بما يكفي لتسمع ما كانت تحاول قوله. لم تعد الغابة تبدو مخيفة. سرت نحو الضوء، وسمعت أصوات عائلتك تقترب. كانت آخر كلمات ليلي: «هذه المرة، لا تنسَ الطريق إلى البيت». ثم استيقظت."
+  };
+ }
+ if(clues >= 15){
+  return {
+   title:"THE LAST PIECE",
+   text:"جمعت ما يكفي من الأدلة لتفهم أن كل تفصيل كان يقودك إلى لحظة واحدة. لم تكن كل الذكريات واضحة، ولم تكن كل الأصوات صادقة، لكنك عرفت أين تبحث عن الحقيقة. اختفى المنزل، وانطفأت الشموع، ثم ظهر ضوء أبيض هادئ. استيقظت أخيراً."
+  };
+ }
+ return {
+  title:"THE WAY BACK",
+  text:"لم تجد تفسيراً لكل ما حدث، لكنك اخترت العودة. تلاشت الغابة خلفك، وبدأت أصوات عائلتك تصبح واضحة. بقيت بعض الأسئلة بلا إجابة، وبقيت ليلي ذكرى غامضة من خمسين يوماً لن تنساها. ثم فتحت عينيك."
+ };
+}
+
+function renderScene(){
+ if(!started) return;
+ const d = DAYS[current];
+ if(!d){ finishGame(); return; }
+
+ phase = "scene";
+ pendingNextDay = null;
+ updateMood();
+
+ $("day").textContent = "DAY " + String(d.day).padStart(2, "0") + " / 50";
+ $("progressFill").style.width = ((d.day - 1) / 49 * 100) + "%";
+ $("speaker").textContent = d.sp === "ليلي" ? "LILY" : "THE STORY";
+ $("phaseBadge").textContent = d.phase;
+ $("impactNote").classList.add("hide");
+ $("nextDayBtn").classList.add("hide");
+ $("choices").innerHTML = "";
+ $("choices").style.visibility = "hidden";
+ $("choices").style.pointerEvents = "none";
+
+ loadSceneImage(d.img);
+
+ let sceneText = d.text;
+ if(memories.includes("keptBracelet") && d.day >= 3) sceneText += "\n\nلمست سوار سارة في جيبك. ما زال هناك.";
+ if(memories.includes("foundPhotograph") && d.day >= 8) sceneText += "\n\nتذكرت الصورة القديمة التي تحمل وجهك.";
+ if(memories.includes("discoveredArchive") && d.day >= 12) sceneText += "\n\nكانت جملة الدفتر السري لا تزال تتردد في ذهنك.";
+ if(memories.includes("brokeTrust") && d.day >= 14) sceneText += "\n\nمنذ آخر مواجهة، أصبحت ليلي أكثر تحفظاً في حديثها.";
+ if(memories.includes("rememberedAfterLight") && d.day >= 47) sceneText += "\n\nعاد إليك مشهد الضوء الأبيض للحظة، ثم اختفى.";
+ if(paranoiaLevel() >= 1 && d.par) sceneText += "\n\n" + d.par;
+
+ typeText(sceneText, showChoices);
+
+ d.c.forEach((choice, index) => {
+  const btn = document.createElement("button");
+  btn.className = "choice";
+  btn.dataset.number = index + 1;
+  btn.textContent = choice.t;
+  btn.addEventListener("click", () => {
+   if(typing){ finishText(); return; }
+   chooseOption(choice, index);
+  });
+  $("choices").appendChild(btn);
+ });
+
+ checkSecrets();
+ saveGame();
+}
+
+function chooseOption(choice, index){
+ if(typing){ finishText(); return; }
+ const d = DAYS[current];
+ if(!d) return;
+
+ trust = Math.max(0, trust + Number(choice.tr || 0));
+ suspicion = Math.max(0, suspicion + Number(choice.su || 0));
+ clues = Math.max(0, clues + Number(choice.cl || 0));
+
+ if(choice.tr > 0){
+  suspicionStreak = 0;
+  if(choice.tr >= 3) addMemory("trustedLily");
+ }
+ if(choice.su > 0){
+  suspicionStreak++;
+  addMemory("questionedLily");
+ }
+
+ if(typeof choice.f === "string"){
+  storyFlags[choice.f] = true;
+ }else if(choice.f && typeof choice.f === "object"){
+  Object.assign(storyFlags, choice.f);
+ }
+
+ addMemory(choice.mem);
+
+ choiceHistory.push({
+  day:d.day,
+  choice:choice.t,
+  reaction:choice.r,
+  type:choice.f
+ });
+
+ completedDays = completedDays.filter(n => n !== d.day);
+ completedDays.push(d.day);
+ saveGame();
+
+ if(choice.cl > 0) playEffect("clue");
+ else if(choice.su > 0) playEffect("scare");
+ else playEffect("click");
+
+ if(choice.su >= 3) triggerShake();
+
+ phase = "reaction";
+ $("speaker").textContent = choice.tr > 0 ? "LILY" : choice.cl > 0 ? "THE DISCOVERY" : "THE STORY";
+ $("phaseBadge").textContent = "نتيجة اختيارك";
+ $("choices").innerHTML = "";
+ $("choices").style.visibility = "hidden";
+ $("choices").style.pointerEvents = "none";
+
+ $("impactNote").textContent = choice.imp || "لقد ترك اختيارك أثراً في مجرى الرحلة.";
+ $("impactNote").classList.remove("hide");
+
+ updateMood();
+
+ let reaction = choice.r || "لم يحدث شيء واضح، لكن شيئاً ما تغير.";
+ if(choice.tr > 0 && suspicion >= 12) reaction += "\n\nلكن ليلي لم تبدُ مطمئنة تماماً. يبدو أن شكوكك السابقة لم تختفِ من ذاكرتها.";
+ if(choice.su > 0 && trust >= 12) reaction += "\n\nنظرت إليك طويلاً، وكأنها تحاول فهم سبب تغير موقفك.";
+ if(choice.cl > 0 && clues >= 15) reaction += "\n\nلقد بدأت تلاحظ أن التفاصيل الصغيرة تتصل ببعضها.";
+ if(paranoiaLevel() >= 2) reaction += "\n\nشعرت بأن المكان أصبح أكثر غرابة. حتى الصمت لم يعد مريحاً.";
+
+ typeText(reaction, () => {
+  pendingNextDay = current + 1;
+  $("nextDayBtn").textContent = current >= DAYS.length - 1
+   ? "▼ شاهد النهاية"
+   : "▼ انتقل إلى اليوم " + String(d.day + 1).padStart(2, "0");
+  $("nextDayBtn").classList.remove("hide");
+ });
+}
+
+function advanceDay(){
+ if(typing){ finishText(); return; }
+ if(pendingNextDay === null) return;
+ current = pendingNextDay;
+ pendingNextDay = null;
+ saveGame();
+ if(current >= DAYS.length){ finishGame(); return; }
+ renderScene();
+}
+
+const DAYS = [
+/* DAY 01 */
+{day:1,img:"forest.jpg",sp:"الراوي",phase:"THE ACCIDENT",title:"منعطف الحجارة الحمراء",text:`كانت الساعة تقترب من السادسة مساءً.\n\nكنا نسير في طريق جبلي طويل بين سطيف وباتنة. المطر الخفيف يضرب زجاج السيارة، وأبي يتذمر من الطريق الضيق.\n\nأمي كانت تتحدث مع سارة، أختي الصغيرة، بينما كان كريم، صديقي، يرسل لي مقاطع مضحكة من هاتفه.\n\nفجأة... اهتزت السيارة بعنف.\n\nانطفأت المصابيح.\n\nقال أبي: «ما الذي حدث للمحرك؟»\n\nنزلت لأتفقد مقدمة السيارة. كان الضباب يزداد كثافة.\n\nأغلقت غطاء المحرك واستدرت...\n\nلم تكن هناك سيارة.\n\nلا أبي، لا أمي، لا سارة، لا كريم.\n\nحتى آثار الإطارات اختفت.\n\nثم سمعت صوت فتاة من بين الأشجار:\n\n«أكرم... تأخرت كثيراً.»`,par:"الصوت: لا تلتفت خلفك. ليس كل من يناديك يريد أن يجدك.",c:[
+{t:"أتجه نحو الصوت وأنادي: من أنت؟ وأين عائلتي؟",f:"trust",tr:3,mem:"askedForFamily",imp:"الثقة +3 · طلبت المساعدة.",r:`خرجت فتاة من الضباب تحمل مصباحاً قديماً.\n\n«اسمي ليلي.»\n\nكانت تعرف اسمي، وهذا أول ما أخافني.\n\nسألتها عن عائلتي، فأجابت بعد صمت:\n\n«رأيتهم... لكن ليس هنا. يجب أن نغادر قبل أن يحل الظلام.»\n\nثم مدت يدها نحوي.`},
+{t:"أفحص الطريق وأبحث عن آثار السيارة قبل أن أتحرك",f:"clue",cl:3,mem:"checkedTireMarks",imp:"الأدلة +3 · اكتشاف أول تناقض.",r:`وجدت آثار إطارات تنتهي فجأة عند شجرة ضخمة.\n\nعلى جذعها كانت هناك خمسون علامة محفورة.\n\nلاحظت أن العلامة الأولى تبدو حديثة جداً.\n\nومن خلفك جاء صوت الفتاة:\n\n«أنت تضيع وقتك... لقد بدأ العد بالفعل.»`},
+{t:"أبتعد عنها وأصرخ طالباً من عائلتي أن تجيبني",f:"suspicious",su:3,mem:"doubtedFirstNight",imp:"الشك +3 · رفضت الثقة الأولى.",r:`صرخت بأعلى صوتك.\n\nجاءك صوت أمك من بعيد:\n\n«أكرم! لا تذهب معها!»\n\nتجمدت ليلي.\n\nثم قالت بصوت منخفض:\n\n«لماذا تسمع صوتها أنت أيضاً؟»`},
+{t:"أخرج الهاتف وأحاول الاتصال بالطوارئ",f:"clue",cl:2,mem:"triedEmergency",imp:"الأدلة +2 · محاولة اتصال.",r:`ظهرت شاشة الهاتف للحظة.\n\nلا توجد شبكة.\n\nلكن هناك مكالمة واردة من رقمك أنت.\n\nعندما أجبت، سمعت صوتك يقول:\n\n«لا تثق بالفتاة. لقد فعلت ذلك من قبل.»`}
+]},
+/* DAY 02 */
+{day:2,img:"forest_path.jpg",sp:"ليلي",phase:"THE FIRST PATH",title:"الممر الذي لا ينتهي",text:`سارت ليلي أمامي بخطوات هادئة.\n\nكان الممر ضيقاً، والأشجار متقاربة إلى درجة أن السماء لم تعد مرئية.\n\nبعد عشر دقائق، مررنا بشجرة تحمل علامة حمراء.\n\nوبعد دقائق أخرى... رأيت الشجرة نفسها.\n\nتوقفت.\n\nليلي لم تتوقف.\n\n«لا تنظر كثيراً إلى الأشجار. إنها لا تحب أن تُلاحظ.»\n\nلاحظت شيئاً آخر: سوار سارة الصغير كان معلقاً على غصن قريب.`,par:"ليلي: «لا يمكننا العودة إلى المكان الذي جئت منه. الطريق يتغير عندما تفكر في العودة.»",c:[
+{t:"آخذ سوار سارة وأخبر ليلي أنني لن أتخلى عن عائلتي",f:"trust",tr:3,mem:"keptBracelet",imp:"الثقة +3 · ذاكرة سوار سارة.",r:`وضعت السوار في جيبك.\n\nنظرت ليلي إليه طويلاً.\n\n«كانت سارة تحب الأشياء الصغيرة... أليس كذلك؟»\n\nتوقفت فجأة.\n\n«لماذا قلت ذلك؟ لم تخبرني باسم أختك.»`},
+{t:"أفحص العلامة الحمراء وأقارنها بالعلامة السابقة",f:"clue",cl:3,mem:"redTreeMark",imp:"الأدلة +3 · علامة متكررة.",r:`كانت العلامة محفورة في نفس الاتجاه وبنفس العمق.\n\nلكن تحتها وجدت حروفاً صغيرة:\n\n«اليوم الثاني.»\n\nلم تكن العلامة قديمة. كانت محفورة حديثاً.`},
+{t:"أترك ليلي وأحاول شق طريقي بين الأشجار",f:"suspicious",su:3,imp:"الشك +3 · انفصال مؤقت.",r:`ابتعدت عنها.\n\nبعد لحظات، سمعت خطوات خلفك.\n\nثم أمامك.\n\nثم من كل الاتجاهات.\n\nظهرت ليلي على بعد أمتار وقالت:\n\n«أخبرتك أن الغابة لا تسمح لك بالذهاب وحدك.»`},
+{t:"أسألها مباشرة كيف تعرف اسم أختي",f:"clue",cl:2,mem:"lilyKnowsSarah",imp:"الأدلة +2 · تناقض في معرفة ليلي.",r:`لم تجب فوراً.\n\nأشاحت بنظرها وقالت:\n\n«هناك أشياء أعرفها لأنني سمعتها منك.»\n\n«لكنني لم أخبرك بشيء!»\n\nأجابت:\n\n«ليس بعد.»`}
+]},
+/* DAY 03 */
+{day:3,img:"forest.jpg",sp:"الراوي",phase:"THE COMPASS",title:"البوصلة النحاسية",text:`عند جذع شجرة ضخمة وجدت بوصلة نحاسية.\n\nكانت الإبرة تدور بسرعة.\n\nجلست ليلي على حجر قريب، وراحت تراقبك.\n\n«هل تعرف ما الغريب في هذه الغابة؟»\n\nلم تنتظر إجابتك.\n\n«كل شخص يدخلها يبحث عن شيء فقده.»\n\nرفعت البوصلة نحوها.\n\nللحظة توقفت الإبرة تماماً.\n\nكانت تشير إلى ليلي.`,par:"ليلي: «لا أريد أن تخاف مني. ليس بعد.»",c:[
+{t:"أعطيها البوصلة وأسألها إن كانت تخصها",f:"trust",tr:2,mem:"gaveCompass",imp:"الثقة +2 · تعاملت معها بهدوء.",r:`أخذت البوصلة وقلبتها بين أصابعها.\n\n«كانت تخص شخصاً عزيزاً عليّ.»\n\nسألتها عن ذلك الشخص.\n\nقالت:\n\n«كان يشبهك كثيراً... لكنه لم يكن أنت.»`},
+{t:"أفتح الغطاء الخلفي وأبحث عن كتابة أو رقم",f:"clue",cl:3,mem:"compassAnomaly",imp:"الأدلة +3 · نقش مخفي.",r:`وجدت نقشاً صغيراً:\n\n50 / 03 / L\n\nوعندما سألت ليلي عنه، ابتسمت ابتسامة حزينة.\n\n«لقد وصلت إلى اليوم الثالث مرة أخرى.»`},
+{t:"أواجهها بسبب توقف الإبرة عندها",f:"suspicious",su:3,mem:"accusedLilyCompass",imp:"الشك +3 · مواجهة مبكرة.",r:`اختفت ابتسامتها.\n\n«هل تعتقد أن كل شيء يحدث هنا بسببي؟»\n\nثم رفعت يدها.\n\nتوقفت البوصلة عن الحركة.\n\n«إذن أخبرني... لماذا لا تشير إليك؟»`},
+{t:"أضع البوصلة في جيبي وأحتفظ بها دون إخبارها",f:"clue",cl:2,mem:"stoleCompass",imp:"الأدلة +2 · احتفظت بالبوصلة.",r:`أخفيتها في جيبك.\n\nلاحظت ليلي الحركة لكنها لم تعلق.\n\nبعد قليل سمعتها تتمتم:\n\n«إنها لا تعمل إلا عندما تكون الحقيقة قريبة.»`}
+]},
+/* DAY 04 */
+{day:4,img:"old_house.jpg",sp:"الراوي",phase:"THE HOUSE",title:"المنزل بين الأشجار",text:`ظهر منزل خشبي وسط الغابة.\n\nكان أكبر مما يبدو من بعيد، وله نوافذ طويلة وستائر رمادية.\n\nالغريب أن إحدى النوافذ كانت مضاءة.\n\nقالت ليلي:\n\n«هذا منزلي.»\n\nسألتها منذ متى تعيش هنا.\n\nأجابت:\n\n«منذ أن توقفت الأيام عن المرور بشكل طبيعي.»\n\nكان الباب مفتوحاً قليلاً.\n\nوعلى عتبته حذاء رجالي يشبه حذاء أبي.`,par:"ليلي: «إذا دخلت، ستبدأ في تذكر أشياء لا تريد تذكرها.»",c:[
+{t:"أدخل معها وأطلب منها أن تشرح لي كل شيء",f:"trust",tr:3,mem:"enteredHouse",imp:"الثقة +3 · دخول المنزل.",r:`دخلت.\n\nأغلقت ليلي الباب خلفك.\n\nكانت رائحة القهوة القديمة تملأ المكان.\n\nقالت:\n\n«أخيراً وصلنا إلى مكان يمكننا فيه التحدث.»\n\nثم نظرت إلى الحذاء.\n\n«لا تلمسه.»`},
+{t:"أفحص الحذاء والعتبة قبل الدخول",f:"clue",cl:3,mem:"foundFatherShoe",imp:"الأدلة +3 · أثر عائلي.",r:`كان الحذاء يحمل نفس الخدش الموجود في حذاء أبي.\n\nلكن تحته ورقة صغيرة:\n\n«لا تصدق ما تقوله عن السيارة.»\n\nلم يكن هناك توقيع.`},
+{t:"أرفض الدخول وأطلب منها العودة إلى الطريق",f:"suspicious",su:3,imp:"الشك +3 · رفض المأوى.",r:`تنهدت ليلي.\n\n«كنت أعرف أنك ستفعل ذلك.»\n\nأشارت إلى الخلف.\n\nلم يعد الطريق موجوداً.\n\nحل مكانه جدار من الأشجار المتشابكة.`},
+{t:"أطلب منها أن تدخل أولاً ثم أتبعها",f:"clue",cl:2,mem:"watchedEntry",imp:"الأدلة +2 · راقبت تصرفاتها.",r:`دخلت ليلي.\n\nعندما تجاوزت الباب، انطفأت الإضاءة للحظة.\n\nرأيت ظلاً يقف خلفها.\n\nلكن عندما أضاء المصباح... لم يكن هناك أحد.`}
+]},
+/* DAY 05 */
+{day:5,img:"house_inside.jpg",sp:"ليلي",phase:"THE FIRST NIGHT",title:"الكوب الثاني",text:`وضعت ليلي كوبين على الطاولة.\n\n«هذا لك، وهذا لي.»\n\nكان أحد الكوبين ساخناً، والآخر بارداً تماماً.\n\nجلست أمامك.\n\nسألتها عن عائلتك.\n\nقالت:\n\n«أريد مساعدتك، لكنك تسأل عنهم في كل مرة.»\n\nثم دفعت الكوب البارد نحوك.\n\n«هذا الكوب كان هنا قبل وصولنا.»`,par:"ليلي: «هل تعتقد أن شخصاً آخر يعيش معنا؟»",c:[
+{t:"أشرب من كوبك وأطلب منها أن تخبرني قصتها",f:"trust",tr:3,mem:"sharedTea",imp:"الثقة +3 · بداية الحديث.",r:`شربت قليلاً.\n\nبدأت ليلي تتحدث عن طفولتها، عن منزل قريب من الغابة، وعن شخص كانت تنتظره كل مساء.\n\n«كان يقول إنه سيعود قبل الشتاء.»\n\nسألتها هل عاد.\n\nأجابت:\n\n«لا أعرف. أحياناً أظن أنه يجلس أمامي الآن.»`},
+{t:"أفحص الكوب البارد بحثاً عن أثر شخص آخر",f:"clue",cl:3,mem:"coldCupNote",imp:"الأدلة +3 · زائر سابق.",r:`وجدت على حافة الكوب أثراً خفيفاً لأحمر الشفاه.\n\nلم تكن ليلي تضع أي شيء من هذا النوع.\n\nوتحت الكوب ورقة:\n\n«لا تشرب الكوب الثاني.»`},
+{t:"أرفض الشراب وأسألها لماذا تحاول إخفاء الحقيقة",f:"suspicious",su:3,mem:"refusedTea",imp:"الشك +3 · رفضت ضيافتها.",r:`تراجعت ليلي قليلاً.\n\n«أنت لا تثق بأحد.»\n\nثم ابتسمت.\n\n«حتى بنفسك.»\n\nسمعت صوت ملعقة تتحرك داخل الكوب البارد رغم أنه لم يلمسه أحد.`},
+{t:"أطلب منها أن تجلس أمام الكوب البارد وتشرح قصته",f:"clue",cl:2,mem:"questionedCup",imp:"الأدلة +2 · مواجهة هادئة.",r:`حدقت ليلي في الكوب.\n\n«هذا الكوب كان لشخص آخر.»\n\n«من هو؟»\n\nقالت:\n\n«الشخص الذي كان يجلس مكانك.»`}
+]},
+/* DAY 06 */
+{day:6,img:"hallway.jpg",sp:"الراوي",phase:"THE HALLWAY",title:"الممر ذو الصور",text:`في الصباح وجدت باباً لم تلاحظه الليلة الماضية.\n\nيقود إلى ممر طويل.\n\nعلى الجدران صور قديمة لليلي في أعمار مختلفة.\n\nلكن الصورة الأخيرة كانت غريبة.\n\nصورتك أنت.\n\nتقف بجانب ليلي أمام المنزل.\n\nوعلى ظهر الصورة تاريخ يسبق ولادتك بسنوات.\n\nسمعت صوت خطوات خلفك.`,par:"ليلي: «قلت لك ألا تدخل هذا الممر وحدك.»",c:[
+{t:"أعيد الصورة إلى مكانها وأسألها عن تاريخها",f:"trust",tr:2,mem:"returnedPhoto",imp:"الثقة +2 · لم تتلف الصورة.",r:`اقتربت ليلي.\n\nنظرت إلى التاريخ ثم إلى وجهك.\n\n«أحياناً لا تكون التواريخ صحيحة هنا.»\n\nسألتها لماذا تحمل صورتك.\n\nقالت:\n\n«لأنك وعدتني ألا تنسى.»`},
+{t:"أحتفظ بالصورة وأفحص خلفها جيداً",f:"clue",cl:3,mem:"foundPhotograph",imp:"الأدلة +3 · الصورة القديمة.",r:`وجدت كتابة خلف الصورة:\n\n«المرة الرابعة عشرة.»\n\nوتحتها اسمك بخط مختلف.\n\nكان هناك أيضاً رقم صغير: 06.`},
+{t:"أمزق الصورة وأطالبها بإيقاف هذه اللعبة",f:"suspicious",su:3,mem:"destroyedPhoto",imp:"الشك +3 · إتلاف دليل.",r:`تمزقت الصورة بسهولة.\n\nلكن وجهك بقي ظاهراً في إحدى القطع.\n\nسمعت ليلي تقول:\n\n«لم يكن عليك فعل ذلك.»\n\nثم ظهر صوت تمزيق آخر من داخل الجدار.`},
+{t:"أبحث عن بقية الصور التي تحمل اسمي",f:"clue",cl:2,mem:"photoCollection",imp:"الأدلة +2 · اكتشاف مجموعة.",r:`وجدت ست صور.\n\nفي كل صورة كنت أكبر أو أصغر قليلاً.\n\nلكن ملابسك كانت نفسها في جميعها.\n\nعلى آخر صورة عبارة:\n\n«لم يصل إلى الصباح بعد.»`}
+]},
+/* DAY 07 */
+{day:7,img:"locked_door.jpg",sp:"ليلي",phase:"THE VOICE",title:"صوت أمي",text:`في منتصف النهار سمعت صوت أمي من خلف باب مغلق.\n\n«أكرم... افتح الباب يا بني.»\n\nاندفعت نحوه.\n\nلكن ليلي وقفت أمامك.\n\n«لا تفتحه.»\n\nكان الصوت حقيقياً إلى درجة أنك شعرت أنك تقف في المنزل مع عائلتك.\n\nثم سمعت صوت سارة:\n\n«أخي... أنا خائفة.»\n\nوضعت ليلي يدها على المقبض.\n\n«أرجوك، هذه المرة اسمعني.»`,par:"ليلي: «الأصوات تعرف ما تحبه. لذلك تستخدمه ضدك.»",c:[
+{t:"أصدق تحذير ليلي وأبتعد عن الباب",f:"trust",tr:3,mem:"trustedWarning",imp:"الثقة +3 · استمعت لتحذيرها.",r:`ابتعدت.\n\nبعد ثوانٍ توقف الصوت.\n\nقالت ليلي:\n\n«أعرف أن الأمر صعب.»\n\nثم أضافت:\n\n«لكن أمك لم تكن خلف ذلك الباب.»`},
+{t:"أضع أذني على الباب وأحاول تمييز الأصوات",f:"clue",cl:3,mem:"heardFather",imp:"الأدلة +3 · اكتشفت صوتاً آخر.",r:`سمعت صوت أمي، ثم سارة.\n\nلكن خلفهما كان صوت ثالث.\n\nصوت أبي يقول:\n\n«لا تسمح له بالوصول إلى الغرفة.»\n\nلم يكن واضحاً من المقصود.`},
+{t:"أفتح الباب رغم تحذير ليلي",f:"suspicious",su:3,mem:"openedDoor",imp:"الشك +3 · فتحت الباب.",r:`كان خلف الباب ممر فارغ.\n\nفي نهايته مرآة.\n\nظهر انعكاسك وأنت تقف في الجهة الأخرى.\n\nرفع الانعكاس يده قبل أن ترفع يدك.`},
+{t:"أسأل ليلي كيف تعرف أن الأصوات ليست حقيقية",f:"clue",cl:2,mem:"questionedVoices",imp:"الأدلة +2 · سؤال مهم.",r:`أجابت:\n\n«لأنني سمعتها قبلك.»\n\n«وماذا فعلت؟»\n\nخفضت رأسها.\n\n«فتحت الباب... مرة واحدة فقط.»`}
+]},
+/* DAY 08 */
+{day:8,img:"house_inside.jpg",sp:"الراوي",phase:"THE EMPTY ROOM",title:"الغرفة التي تتنفس",text:`لاحظت أن إحدى غرف المنزل مغلقة.\n\nلكن الباب كان يتحرك قليلاً.\n\nاقتربت.\n\nلم يكن هناك هواء في الممر، ومع ذلك كانت الستارة داخل الغرفة تتحرك.\n\nسمعت صوتاً يشبه التنفس.\n\nثم طرقاً خفيفاً.\n\nثلاث طرقات.\n\nتوقف.\n\nثلاث طرقات أخرى.\n\nقالت ليلي من خلفك:\n\n«لا تعد الطرقات.»`,par:"ليلي: «كلما أجبت، اعتقدت الغرفة أنك تريد البقاء.»",c:[
+{t:"أبتعد وأترك الغرفة مغلقة",f:"trust",tr:2,mem:"ignoredRoom",imp:"الثقة +2 · احترمت تحذيرها.",r:`ابتعدت.\n\nتوقف الصوت فوراً.\n\nقالت ليلي:\n\n«شكراً.»\n\nسألتها لماذا شكرتك.\n\nأجابت:\n\n«لأنني لم أعد أريد أن أسمع أحداً من الداخل.»`},
+{t:"أضع أذني قرب الباب وأسجل الصوت",f:"clue",cl:3,mem:"recordedBreathing",imp:"الأدلة +3 · تسجيل غريب.",r:`شغلت التسجيل.\n\nكان الصوت واضحاً.\n\nلكن عند إعادة تشغيله سمعت صوتك أنت يقول:\n\n«افتح لي.»\n\nلم تتذكر أنك قلت ذلك.`},
+{t:"أطرق ثلاث مرات لأعرف إن كان أحد بالداخل",f:"suspicious",su:3,mem:"answeredRoom",imp:"الشك +3 · أجبت الغرفة.",r:`بعد الطرق الثالث جاء رد فوري.\n\nثلاث طرقات.\n\nثم صوتك:\n\n«شكراً لأنك عدت.»\n\nتراجعت ليلي بسرعة وأغلقت باب المنزل الرئيسي.`},
+{t:"أطلب من ليلي أن تخبرني من كان يسكن الغرفة",f:"clue",cl:2,mem:"askedRoomOwner",imp:"الأدلة +2 · معلومة جديدة.",r:`قالت:\n\n«كنت أعيش هنا وحدي.»\n\nثم صمتت.\n\n«قبل أن تبدأ في زيارتي.»`}
+]},
+/* DAY 09 */
+{day:9,img:"forest_path.jpg",sp:"الراوي",phase:"THE STRANGER",title:"الرجل ذو المعطف الرمادي",text:`خرجت مع ليلي لجمع الحطب.\n\nعلى طرف الغابة رأيت رجلاً يرتدي معطفاً رمادياً.\n\nكان واقفاً وظهره إليك.\n\nناديته.\n\nلم يتحرك.\n\nقالت ليلي:\n\n«لا تقترب منه.»\n\nثم التفت الرجل ببطء.\n\nلم تستطع رؤية ملامحه بوضوح.\n\nلكنه رفع يده وأشار إليك.\n\n«أنت... لا ينبغي أن تكون هنا.»`,par:"ليلي: «إنه لا يظهر للجميع. لا تدعه يختار ما تتذكره.»",c:[
+{t:"أعود مع ليلي دون مواجهة الرجل",f:"trust",tr:3,mem:"avoidedStranger",imp:"الثقة +3 · تجنبت المواجهة.",r:`عدتما إلى المنزل.\n\nظلت ليلي صامتة طوال الطريق.\n\nعند الباب قالت:\n\n«إنه لا يحب أن أكون معك.»\n\nسألتها لماذا.\n\nقالت:\n\n«لأنه يعرف النهاية التي لا أريدها.»`},
+{t:"أحاول رؤية وجه الرجل من مسافة آمنة",f:"clue",cl:3,mem:"sawStranger",imp:"الأدلة +3 · لاحظت ملامح مألوفة.",r:`رفع الرجل رأسه.\n\nلم يكن غريباً تماماً.\n\nكانت ملامحه تشبه كريم، صديقك.\n\nلكن عمره بدا أكبر بكثير.\n\nوعندما رمشت، اختفى.`},
+{t:"أصرخ عليه وأسأله ماذا يريد مني",f:"suspicious",su:3,mem:"confrontedStranger",imp:"الشك +3 · مواجهة الغريب.",r:`قال الرجل:\n\n«أريد أن تتذكر.»\n\nثم نظر إلى ليلي.\n\n«واسألها عما حدث في السيارة.»\n\nاختفى قبل أن تجيبه.`},
+{t:"أطلب من ليلي أن تنظر إليه معي",f:"clue",cl:2,mem:"lilySawStranger",imp:"الأدلة +2 · راقبت رد فعلها.",r:`قالت ليلي إنها لا ترى أحداً.\n\nلكن يدها كانت ترتجف.\n\nوعندما عدتما، أغلقت الستائر كلها.`}
+]},
+/* DAY 10 */
+{day:10,img:"cabin.jpg",sp:"ليلي",phase:"TEN DAYS",title:"الكوخ البعيد",text:`أخبرتك ليلي أن هناك كوخاً قديماً قرب البحيرة.\n\n«هناك شيء أريدك أن تراه.»\n\nوجدتما الكوخ بعد مسيرة طويلة.\n\nكان بابه مفتوحاً.\n\nوفي الداخل كرسيان، وطاولة، وجهاز تسجيل قديم.\n\nضغطت ليلي زر التشغيل.\n\nخرج صوت فتاة صغيرة:\n\n«إذا وصلت إلى اليوم العاشر، فهذا يعني أنه بدأ يتذكر.»`,par:"ليلي: «لم أكن أريدك أن تسمع هذا التسجيل بهذه السرعة.»",c:[
+{t:"أطلب منها أن تجلس وتشرح علاقتها بالتسجيل",f:"trust",tr:3,mem:"askedLilyStory",imp:"الثقة +3 · طلبت الحقيقة بهدوء.",r:`جلست ليلي.\n\n«كنت صغيرة عندما سجلت ذلك.»\n\n«من أنتِ في التسجيل؟»\n\nأجابت:\n\n«أنا... قبل أن أعرفك.»`},
+{t:"أعيد التسجيل وأبحث عن مصدره وتاريخه",f:"clue",cl:3,mem:"oldRecording",imp:"الأدلة +3 · تسجيل مؤرخ.",r:`وجدت ملصقاً خلف الجهاز.\n\nالتاريخ قديم.\n\nلكن آخر تعديل للتسجيل كان اليوم.\n\nوتحت التاريخ عبارة:\n\n«النسخة رقم 10.»`},
+{t:"أوقف الجهاز وأتهم ليلي بإخفاء أشياء كثيرة",f:"suspicious",su:3,mem:"accusedLilyRecording",imp:"الشك +3 · تصاعد التوتر.",r:`وقفت ليلي.\n\n«أخفي أشياء لأنك لن تتحملها كلها دفعة واحدة.»\n\nثم أضافت:\n\n«هل تريد أن تعرف لماذا لا تتذكر بداية الرحلة؟»`},
+{t:"أفتش الكوخ بحثاً عن تسجيلات أخرى",f:"clue",cl:2,mem:"foundTapes",imp:"الأدلة +2 · اكتشاف أشرطة.",r:`وجدت تسعة أشرطة.\n\nعلى كل واحد رقم من 1 إلى 9.\n\nأما العاشر فكان فارغاً.\n\nوجدت اسمك مكتوباً عليه.`}
+]},
+/* DAY 11 */
+{day:11,img:"secret_room.jpg",sp:"الراوي",phase:"THE ARCHIVE",title:"الغرفة خلف المكتبة",text:`في المنزل لاحظت أن أحد الكتب بارز قليلاً.\n\nعندما سحبته، تحرك جزء من المكتبة.\n\nظهر باب صغير.\n\nوراءه غرفة مليئة بالدفاتر والصور والرسائل.\n\nكانت هناك أسماء كثيرة.\n\nاسمك بينها.\n\nاسم سارة.\n\nاسم كريم.\n\nوحتى اسم ليلي.\n\nعلى المكتب دفتر مفتوح يحمل عنواناً:\n\n«الأشخاص الذين وصلوا إلى الغابة.»`,par:"ليلي: «أرجوك لا تقرأ الصفحة الأخيرة.»",c:[
+{t:"أغلق الغرفة وأخبر ليلي أنك لن تتابع دون تفسير",f:"trust",tr:3,mem:"closedArchive",imp:"الثقة +3 · لم تقتحم الأسرار.",r:`أغلقت الباب.\n\nنظرت إليك ليلي بامتنان.\n\n«هناك فرق بين أن تبحث عن الحقيقة، وأن تحطم كل شيء للوصول إليها.»\n\nثم وضعت المفتاح على الطاولة.`},
+{t:"أقرأ الدفتر وأبحث عن اسم عائلتي",f:"clue",cl:4,mem:"discoveredArchive",imp:"الأدلة +4 · الأرشيف السري.",r:`وجدت اسم سارة.\n\nوبجانبه:\n\n«تتذكر المصباح، لكنها لا تتذكر الطريق.»\n\nوجدت اسم كريم:\n\n«يرى الشخص الذي يقف خلف الزجاج.»\n\nأما اسمك فكان تحته:\n\n«لم يستيقظ بعد.»`},
+{t:"أواجه ليلي بالدفاتر وأسألها إن كانت تراقبني",f:"suspicious",su:3,mem:"confrontedArchive",imp:"الشك +3 · اتهام مباشر.",r:`قالت:\n\n«هذه ليست ملفات مراقبة.»\n\n«إذن ما هي؟»\n\nأجابت:\n\n«محاولات لفهم ما يحدث لك.»\n\nثم أضافت:\n\n«أنا لا أملك كل الإجابات.»`},
+{t:"أبحث عن دفتر يحمل تاريخ اليوم نفسه",f:"clue",cl:3,mem:"foundTodayLedger",imp:"الأدلة +3 · دفتر جديد.",r:`وجدت دفتراً حديثاً.\n\nفي الصفحة الأولى:\n\n«اليوم الحادي عشر.»\n\nوفي الصفحة التالية جملة بخط يشبه خطك:\n\n«إذا قرأت هذا، فلا تخبر ليلي أنك وصلت.»`}
+]},
+/* DAY 12 */
+{day:12,img:"lake.jpg",sp:"الراوي",phase:"THE BLACK LAKE",title:"البحيرة السوداء",text:`وصلتما إلى بحيرة ساكنة.\n\nلم يكن سطح الماء يعكس السماء.\n\nكان يعكس غرفة المنزل.\n\nاقتربت ونظرت.\n\nرأيت نفسك جالساً في الغرفة أمام النافذة.\n\nلكن انعكاسك لم يكن ينظر إلى الماء.\n\nكان ينظر مباشرة إليك.\n\nرفعت يدك.\n\nبقي الانعكاس ساكناً.\n\nثم ابتسم.`,par:"ليلي: «ابتعد عن الماء. ليس كل انعكاس يريد أن يعيدك.»",c:[
+{t:"أبتعد عن البحيرة وأتبع ليلي",f:"trust",tr:3,mem:"leftLake",imp:"الثقة +3 · استمعت لتحذيرها.",r:`سارت ليلي بسرعة.\n\nلم تتحدث حتى ابتعدتما.\n\nثم قالت:\n\n«لقد رأيت ذلك من قبل.»\n\n«ماذا كان؟»\n\n«نسخة منك لا تريد العودة.»`},
+{t:"أصور سطح الماء قبل أن يتغير المشهد",f:"clue",cl:3,mem:"lakePhoto",imp:"الأدلة +3 · صورة الانعكاس.",r:`التقطت الصورة.\n\nعلى الشاشة ظهرت البحيرة فقط.\n\nلكن في خلفية الصورة كان هناك شخص يقف خلفك.\n\nيرتدي معطفاً رمادياً.`},
+{t:"أقترب وأحاول لمس الانعكاس",f:"suspicious",su:3,mem:"touchedLake",imp:"الشك +3 · تفاعل مع الانعكاس.",r:`لامست سطح الماء.\n\nكان بارداً بصورة غير طبيعية.\n\nسمعت صوتاً من الأسفل:\n\n«أخيراً... وصلت.»\n\nسحبت يدك.\n\nوكانت ليلي تناديك باسم لم تسمعه من قبل.`},
+{t:"أسأل ليلي إن كانت قد رأت انعكاساً مشابهاً",f:"clue",cl:2,mem:"askedLakeHistory",imp:"الأدلة +2 · قصة البحيرة.",r:`أجابت:\n\n«في كل مرة أرى انعكاساً مختلفاً.»\n\n«وماذا ترين الآن؟»\n\nنظرت إليك.\n\n«أرى شخصاً لا يعرف أنه ما زال نائماً.»`}
+]},
+/* DAY 13 */
+{day:13,img:"old_house.jpg",sp:"ليلي",phase:"THE DISTANCE",title:"المسافة بيننا",text:`منذ الصباح لم تتحدث ليلي كثيراً.\n\nكانت تمشي أمامك وتبتعد كلما اقتربت منها.\n\nفي المساء وجدتها جالسة قرب النافذة.\n\nقالت:\n\n«هل تثق بي؟»\n\nلم يكن السؤال عادياً.\n\nكانت تنظر إلى انعكاسها في الزجاج.\n\nثم أضافت:\n\n«إذا قلت لك إنني أخفي الحقيقة، هل ستكرهني؟»`,par:"ليلي: «أنا لا أريد أن أخسرك بالطريقة نفسها مرة أخرى.»",c:[
+{t:"أخبرها أن الثقة لا تعني أن الحقيقة غير مهمة",f:"trust",tr:3,mem:"balancedTrust",imp:"الثقة +3 · حوار صريح.",r:`نظرت إليك.\n\n«ربما لهذا السبب بقيت هنا.»\n\nثم مدت يدها إليك.\n\n«أعدني فقط ألا تتوقف عن السؤال.»`},
+{t:"أطلب منها أن تخبرني بما تخفيه الآن",f:"clue",cl:3,mem:"demandedTruth",imp:"الأدلة +3 · طلبت اعترافاً.",r:`أغمضت عينيها.\n\n«السيارة... لم تكن آخر شيء رأيته قبل الغابة.»\n\n«ماذا رأيتِ؟»\n\nقالت:\n\n«ضوءاً أبيض. ثم سمعت اسمك.»`},
+{t:"أقول لها إنني لم أعد أثق بها",f:"suspicious",su:4,mem:"brokeTrust",imp:"الشك +4 · تراجع كبير في الثقة.",r:`ابتعدت ليلي عن النافذة.\n\nلم تجادلك.\n\nقالت فقط:\n\n«كنت أخشى أن يأتي هذا اليوم.»\n\nثم غادرت الغرفة وتركت الباب مفتوحاً.`},
+{t:"أسألها عن الشخص الذي كانت تنتظره قبل وصولي",f:"clue",cl:2,mem:"askedMissingPerson",imp:"الأدلة +2 · سؤال عن الماضي.",r:`قالت:\n\n«كان اسمه يشبه اسمك.»\n\n«وهل كان صديقك؟»\n\nأجابت:\n\n«كان شخصاً وعدني أن يعود... ولم أعرف إن كان قد رحل أم استيقظ.»`}
+]},
+/* DAY 14 */
+{day:14,img:"basement.jpg",sp:"الراوي",phase:"THE BASEMENT",title:"الأصوات تحت المنزل",text:`استيقظت على صوت طرقات من أسفل المنزل.\n\nلم تكن طرقات عشوائية.\n\nكانت ثلاث طرقات، ثم توقف، ثم ثلاث أخرى.\n\nوجدت باب القبو مفتوحاً.\n\nنزلت درجات قليلة.\n\nكان هناك جهاز راديو قديم يعمل رغم انقطاع الكهرباء.\n\nخرج منه صوت كريم:\n\n«أكرم... إذا كنت تسمعني، فلا تبحث عني في الغابة.»\n\nثم سكت.\n\nوبعد لحظة قال:\n\n«ابحث عن ليلي.»`,par:"ليلي من أعلى الدرج: «لا تصدق كل صوت يحمل وجهاً تعرفه.»",c:[
+{t:"أصعد وأخبر ليلي بما سمعته",f:"trust",tr:3,mem:"toldLilyRadio",imp:"الثقة +3 · شاركتها ما سمعت.",r:`استمعت إليك دون مقاطعة.\n\nعندما انتهيت، قالت:\n\n«كريم ليس هنا.»\n\nثم نظرت إلى الراديو.\n\n«لكنني أعرف هذا الصوت.»`},
+{t:"أفحص الراديو وأبحث عن تردد البث",f:"clue",cl:4,mem:"radioFrequency",imp:"الأدلة +4 · تردد مجهول.",r:`وجدت رقماً مكتوباً على ظهر الجهاز:\n\n50.14\n\nوعندما أدرت المؤشر، سمعت صوتاً آخر:\n\n«اليوم الرابع عشر... لا يزال الباب مفتوحاً.»`},
+{t:"أواصل النزول وأبحث عن مصدر الصوت",f:"suspicious",su:3,mem:"enteredBasement",imp:"الشك +3 · دخلت القبو.",r:`وجدت غرفة صغيرة.\n\nعلى الحائط لوحة تحمل صوراً من رحلتك.\n\nكانت هناك صورة لك داخل السيارة.\n\nلكن في الصورة كنت تنظر مباشرة إلى الكاميرا، بينما الجميع من حولك يبدون نائمين.`},
+{t:"أسأل ليلي لماذا تعرف صوت كريم",f:"clue",cl:3,mem:"lilyKnowsKareem",imp:"الأدلة +3 · تناقض جديد.",r:`ترددت.\n\n«لأنني سمعته هنا من قبل.»\n\n«متى؟»\n\nقالت:\n\n«قبل أن تصل أنت... أو ربما بعد ذلك. لم أعد أميز.»`}
+]},
+/* DAY 15 */
+{day:15,img:"secret_room.jpg",sp:"الراوي",phase:"THE FIRST REVELATION",title:"خمسة عشر يوماً",text:`حل الليل.\n\nعدت إلى الغرفة السرية.\n\nكان الدفتر مفتوحاً على صفحة جديدة.\n\nهذه المرة لم يكن هناك اسمك فقط.\n\nكانت هناك جملة طويلة:\n\n«في اليوم الخامس عشر، سيبدأ الزائر في فهم أن الغابة ليست مكاناً.»\n\nوتحتها:\n\n«ليلي ليست الشخص الوحيد الذي ينتظره.»\n\nسمعت صوتاً خلفك.\n\nلم يكن صوت ليلي.\n\nكان صوت أبي.\n\n«أكرم... هل ما زلت تسمعني؟»\n\nثم انطفأ الضوء.\n\nوعندما عاد، كانت ليلي واقفة أمامك.\n\nلم تكن تحمل المصباح.\n\nكانت تبكي.`,par:"ليلي: «لقد وصلنا إلى منتصف البداية. أرجوك، لا تتركني وحدي في الأيام القادمة.»",c:[
+{t:"أقترب منها وأسألها لماذا تبكي",f:"trust",tr:4,mem:"comfortedLily",imp:"الثقة +4 · علاقة أعمق.",r:`اقتربت منها.\n\nقالت بصوت متقطع:\n\n«لأنني أعرف ما يحدث بعد اليوم الخامس عشر.»\n\n«وماذا يحدث؟»\n\nأجابت:\n\n«ستبدأ في رؤيتي كما أنا... لا كما تريد أن أكون.»`},
+{t:"أفتح الدفتر وأقرأ كل ما تبقى في الصفحة",f:"clue",cl:4,mem:"readDay15",imp:"الأدلة +4 · قراءة الاعتراف.",r:`وجدت سطراً مخفياً تحت الصفحة:\n\n«الشخص الذي يقود الرحلة ليس دائماً الشخص الذي يعرف الطريق.»\n\nوفي أسفل الصفحة:\n\n«عندما تصل إلى اليوم الخامس والعشرين، ابحث عن المصباح.»`},
+{t:"أطالب ليلي بأن تخبرني إن كانت تعرف حقيقة الحادث",f:"suspicious",su:4,mem:"askedCrashTruth",imp:"الشك +4 · مواجهة مصيرية.",r:`رفعت عينيها إليك.\n\n«نعم، أعرف شيئاً عن الحادث.»\n\nصمتت.\n\n«لكنني لا أعرف إن كان ما أتذكره حقيقياً.»\n\nثم قالت:\n\n«أنت لم تكن وحدك في السيارة عندما وقع كل شيء.»`},
+{t:"أعود إلى الممر وأبحث عن الصوت الذي ناداني باسم أبي",f:"clue",cl:3,mem:"followedFatherVoice",imp:"الأدلة +3 · أثر الأب.",r:`وصلت إلى باب قديم.\n\nكان عليه نقش:\n\n«لمن يريد العودة إلى البداية.»\n\nخلف الباب سمعت صوت أبي يقول:\n\n«لا تجعل اليوم الخامس عشر يقرر عنك.»`}
+]},
+/* DAY 16 */
+{day:16,img:"hallway",sp:"ليلي",phase:"الشك",title:"الطرقات الثلاث",text:"استيقظت على ثلاث طرقات متتالية. لم تكن على باب الغرفة، بل على الجدار خلف سريرك. جلست ببطء، بينما كانت ليلي تقف عند المدخل. قالت بصوت منخفض: «لا تفتح. مهما سمعت، لا تفتح». ثم جاءت ثلاث طرقات أخرى... لكن هذه المرة من داخل الخزانة.",par:"هل سمعت ذلك؟",c:[
+{t:"أسأل ليلي عما تعرفه",f:{lilyQuestioned:true},tr:1,su:0,cl:0,mem:"تحذير ليلي",r:"ترددت ليلي قبل أن تقول: «هذا البيت يعرف أصواتنا. لا تمنحه صوتك أيضاً»."},
+{t:"أقترب من الخزانة",f:{closetApproached:true},tr:0,su:2,cl:1,mem:"الطرقات داخل الخزانة",r:"توقفت الطرقات فور اقترابك. وجدت على الخشب خدوشاً تشكل حروف اسمك."},
+{t:"أخرج من الغرفة",f:{leftRoom:true},tr:0,su:1,cl:0,mem:"الهروب من الطرقات",r:"تبعتك ليلي إلى الممر، لكنها ظلت تنظر خلفها وكأن شيئاً خرج معكما."}
+]},
+/* DAY 17 */
+{day:17,img:"window",sp:"أنت",phase:"الانعكاس",title:"النافذة التي لا تعكسك",text:"اقتربت من النافذة. الغابة في الخارج ساكنة تماماً، لكن انعكاس الغرفة على الزجاج لم يكن مطابقاً. في الانعكاس، كانت ليلي تقف خلفك، بينما كانت في الحقيقة بجانب الباب. رفعت يدها في الزجاج... ولم ترفعها ليلي.",par:"الانعكاس يتحرك وحده.",c:[
+{t:"أبتعد عن النافذة",f:{avoidedReflection:true},tr:1,su:0,cl:0,mem:"النافذة المخادعة",r:"أمسكت ليلي بيدك وأبعدتك. قالت: «أحياناً يكون الأفضل ألا نعرف ما الذي ينظر إلينا»."},
+{t:"أراقب الانعكاس",f:{watchedReflection:true},tr:0,su:2,cl:1,mem:"الانعكاس المستقل",r:"ابتسم انعكاسك ابتسامة لم ترسمها على وجهك. ثم كتب بإصبعه على الزجاج: اليوم 35."},
+{t:"أطلب من ليلي أن تقف أمام الزجاج",f:{testedLily:true},tr:1,su:1,cl:1,mem:"اختبار الانعكاس",r:"وقفت ليلي أمام النافذة. انعكاسها تأخر ثانية كاملة قبل أن يقلد حركتها."}
+]},
+/* DAY 18 */
+{day:18,img:"path",sp:"ليلي",phase:"المطاردة",title:"خطوات خلف الأشجار",text:"خرجتما إلى الغابة بحثاً عن طريق العودة. بعد دقائق، سمعت خطوات تلاحقكما. كلما أسرعتما، أسرعت. توقفت ليلي فجأة وهمست: «لا تلتفت». ثم شعرت بأن شخصاً يقف خلف كتفك مباشرة.",par:"إنه قريب جداً.",c:[
+{t:"أواصل السير دون الالتفات",f:{neverLookedBack:true},tr:1,su:0,cl:0,mem:"اتباع التحذير",r:"واصلتما السير حتى اختفت الخطوات. لكن آثار أقدام ثالثة ظهرت بجانب آثاركما في الطين."},
+{t:"ألتفت بسرعة",f:{lookedBehind:true},tr:0,su:2,cl:1,mem:"الشخص بين الأشجار",r:"لم ترَ وجهاً واضحاً. مجرد هيئة طويلة اختفت خلف شجرة، وتركت على جذعها علامة تعرفها."},
+{t:"أختبئ خلف جذع شجرة",f:{hidInForest:true},tr:0,su:1,cl:1,mem:"الاختباء في الغابة",r:"مرّت الخطوات بجانبكما. سمعت صوتاً يشبه صوتك يقول: «وجدتك أخيراً»."}
+]},
+/* DAY 19 */
+{day:19,img:"road",sp:"أنت",phase:"الذاكرة",title:"الطريق المفقود",text:"وصلتما إلى طريق ترابي يشبه الطريق الذي سلكته عائلتك في بداية الرحلة. على جانبه لافتة صدئة كتب عليها اسم المكان الذي غادرتماه. لكن التاريخ المكتوب أسفل اللافتة كان تاريخ الغد.",par:"هل يمكن أن يكون الطريق حقيقياً؟",c:[
+{t:"أتبع الطريق نحو اللافتة",f:{followedSign:true},tr:0,su:1,cl:1,mem:"لافتة الغد",r:"وجدت خلف اللافتة نقشاً صغيراً: «لا توجد عودة من هنا قبل أن تتذكر»."},
+{t:"أعود إلى الغابة",f:{rejectedRoad:true},tr:1,su:0,cl:0,mem:"رفض الطريق",r:"اعترضت ليلي في البداية، ثم وافقت. قالت إن الطريق يبدو وكأنه ينتظر شخصاً بعينه."},
+{t:"أطلب من ليلي تفسير التاريخ",f:{askedDate:true},tr:1,su:1,cl:1,mem:"تاريخ الغد",r:"أجابت: «رأيت هذا التاريخ من قبل... في مكان لا أتذكره»."}
+]},
+/* DAY 20 */
+{day:20,img:"cabin",sp:"ليلي",phase:"الملجأ",title:"الكوخ الثاني",text:"ظهر كوخ خشبي بين الأشجار. كان مطابقاً تماماً للكوخ الذي احتميتما فيه سابقاً، حتى الشق الموجود قرب الباب. لكن على الباب لوحة جديدة: «مرحباً بعودتكما». تراجعت ليلي خطوة إلى الخلف.",par:"هذا المكان يعرفنا.",c:[
+{t:"أدخل الكوخ بحذر",f:{enteredSecondCabin:true},tr:0,su:1,cl:1,mem:"الكوخ المتكرر",r:"وجدت داخله صورة لك وليلي أمام الكوخ نفسه، لكن الصورة قديمة ومتآكلة."},
+{t:"أرفض الدخول",f:{refusedSecondCabin:true},tr:1,su:0,cl:0,mem:"رفض الكوخ",r:"تنفست ليلي براحة. قالت: «شكراً لأنك لم تدخل. كنت أخشى أن ننسى كيف نخرج»."},
+{t:"أفحص اللوحة والباب",f:{examinedCabin:true},tr:0,su:1,cl:2,mem:"رسالة الترحيب",r:"وجدت تحت اللوحة كتابة مخفية: «المرة السابقة لم تنتهِ»."}
+]},
+/* DAY 21 */
+{day:21,img:"inside",sp:"أنت",phase:"الذاكرة",title:"الصورة العائلية",text:"على طاولة الكوخ صورة لعائلتك. الجميع يبتسمون أمام السيارة، لكن هناك شيئاً غير طبيعي: أنت غير موجود في الصورة. في مكانك يقف شخص طويل يرتدي ملابسك. قلبت الصورة فوجدت عبارة: «أنت من طلب البقاء».",par:"هل تتذكر هذه اللحظة؟",c:[
+{t:"أحتفظ بالصورة",f:{keptFamilyPhoto:true},tr:0,su:1,cl:2,mem:"الصورة العائلية",r:"وضعت الصورة في جيبك. شعرت للحظة أنك تذكرت صوت والدتك يناديك."},
+{t:"أواجه ليلي بالصورة",f:{confrontedLilyPhoto:true},tr:0,su:2,cl:1,mem:"مواجهة ليلي بالصورة",r:"نظرت ليلي إلى الصورة طويلاً، ثم قالت: «أنت لم تكن وحدك عندما التُقطت»."},
+{t:"أمزق الصورة",f:{toreFamilyPhoto:true},tr:0,su:0,cl:0,mem:"الصورة الممزقة",r:"تمزقت الصورة، لكن الجزء الذي يظهر الشخص الغريب بقي سليماً على الطاولة."}
+]},
+/* DAY 22 */
+{day:22,img:"mirror",sp:"ليلي",phase:"الانقسام",title:"اسمك على المرآة",text:"في حمام الكوخ، وجدت مرآة مغطاة ببخار كثيف. ظهر اسمك عليها ببطء، ثم ظهرت تحته جملة: «اسألها عن اليوم الأول». دخلت ليلي، وما إن رأت الكتابة حتى أغلقت الباب خلفها.",par:"لماذا تخاف من السؤال؟",c:[
+{t:"أسألها عن اليوم الأول",f:{askedFirstDay:true},tr:1,su:1,cl:1,mem:"سؤال اليوم الأول",r:"قالت ليلي: «أتذكر أنك وجدْتني قرب الطريق... لكنني لا أتذكر كيف وصلت إلى هناك»."},
+{t:"أمسح الكتابة",f:{erasedMirror:true},tr:0,su:0,cl:0,mem:"محو الرسالة",r:"اختفت الكلمات، لكن اسمك عاد للظهور من جديد، هذه المرة من الجهة الأخرى للمرآة."},
+{t:"أترك ليلي وحدها وأخرج",f:{leftLilyAtMirror:true},tr:-1,su:1,cl:0,mem:"الابتعاد عن ليلي",r:"سمعت ليلي تناديك، ثم سمعت صوتاً آخر يكرر النداء بالنبرة نفسها."}
+]},
+/* DAY 23 */
+{day:23,img:"basement",sp:"أنت",phase:"الاكتشاف",title:"السلم السفلي",text:"اكتشفت باباً صغيراً تحت السجادة. خلفه درج ينزل إلى قبو مظلم. من الأسفل جاء صوت راديو قديم يذيع نشرة عن حادث سيارة في غابة قريبة. المذيع ذكر اسم عائلتك، ثم انقطع الصوت.",par:"هل ننزل؟",c:[
+{t:"أنزل إلى القبو",f:{enteredBasement:true},tr:0,su:1,cl:2,mem:"القبو المخفي",r:"وجدت جهاز تسجيل وصندوقاً يحمل تاريخ رحلتكم. لم يكن الغبار يغطيه، كأن أحداً استخدمه للتو."},
+{t:"أطلب من ليلي البقاء عند الباب",f:{lilyGuardsBasement:true},tr:1,su:0,cl:1,mem:"حراسة ليلي",r:"وافقت ليلي، لكنها قالت: «إذا سمعت صوتي من الأسفل، فلا تصدقه»."},
+{t:"أغلق الباب وأبتعد",f:{closedBasement:true},tr:0,su:0,cl:0,mem:"الباب السفلي",r:"أغلقت الباب. بعد لحظات، سمعت من تحته صوت طرقات ثلاث... ثم صوتك يطلب المساعدة."}
+]},
+/* DAY 24 */
+{day:24,img:"secret",sp:"أنت",phase:"التسجيل",title:"التسجيل الأول",text:"شغّلت جهاز التسجيل. ظهر صوتك متعباً: «إذا كنت تسمع هذا، فهذا يعني أننا عدنا إلى البداية مرة أخرى». ثم صوت ليلي يقول: «لا تخبره بالحقيقة الآن». انتهى التسجيل بصرخة قصيرة.",par:"هذا صوتي بالفعل.",c:[
+{t:"أعيد تشغيل التسجيل",f:{replayedRecording:true},tr:0,su:2,cl:2,mem:"التسجيل الأول",r:"في المرة الثانية، سمعت صوتاً ثالثاً يهمس باسمك قبل أن يبدأ التسجيل."},
+{t:"أواجه ليلي بما سمعته",f:{confrontedRecording:true},tr:-1,su:1,cl:1,mem:"مواجهة التسجيل",r:"قالت ليلي: «هناك أشياء حدثت، لكنك لا تتذكرها بالطريقة الصحيحة»."},
+{t:"أحتفظ بالتسجيل وأصمت",f:{savedRecording:true},tr:1,su:0,cl:1,mem:"حفظ التسجيل",r:"أخذت الجهاز معك. شعرت أن الحقيقة قد تكون فيه، لكنك لم تكن مستعداً لسماعها."}
+]},
+/* DAY 25 */
+{day:25,img:"fog",sp:"ليلي",phase:"الضباب",title:"نصف الطريق",text:"خرجتما من الكوخ، فوجدتما الغابة مغطاة بضباب أبيض كثيف. لم يعد بإمكانك رؤية الأشجار على بعد خطوات. أمسكت ليلي بيدك وقالت: «إذا افترقنا، لا تتبع صوتي. ابحث عن الضوء». ثم اختفت أمامك دون أن تترك يدك.",par:"كيف حدث ذلك؟",c:[
+{t:"أتمسك بيد ليلي",f:{heldLilyHand:true},tr:1,su:0,cl:0,mem:"اليد في الضباب",r:"شعرت بيدها، لكن أصابعها كانت باردة بشكل غير طبيعي. ظهر ضوء بعيد بين الأشجار."},
+{t:"أتبع الضوء",f:{followedFogLight:true},tr:0,su:1,cl:1,mem:"الضوء الأبيض",r:"قادك الضوء إلى شجرة تحمل اسمك محفوراً عليها، وتحته تاريخ لميلادك."},
+{t:"أنادي ليلي دون التحرك",f:{calledLilyInFog:true},tr:0,su:2,cl:1,mem:"النداء في الضباب",r:"سمعت ليلي تجيب من جهتين مختلفتين. إحداهما قالت: «أنا هنا»، والأخرى قالت: «لا تصدقيني»."}
+]}
+];
+</script>
+<script>
+"use strict";
+
+DAYS.push(
+/* DAY 26 */
+{day:26,img:"lake",sp:"أنت",phase:"الماء",title:"البحيرة السوداء",text:"وصلت إلى بحيرة لم ترها من قبل. سطح الماء ساكن كأنه زجاج. رأيت انعكاس الغابة، ثم انعكاس سيارة عائلتك تحت الماء. كانت المصابيح مضاءة، وفي المقعد الخلفي شخص يلوح لك.",par:"السيارة هنا؟",c:[
+{t:"أراقب السيارة من الشاطئ",f:{watchedUnderwaterCar:true},tr:0,su:1,cl:1,mem:"السيارة في البحيرة",r:"اختفى الانعكاس فجأة، لكن صوت بوق السيارة ظل يتردد من عمق الماء."},
+{t:"أبحث عن شيء قرب الشاطئ",f:{searchedLakeShore:true},tr:0,su:0,cl:2,mem:"أثر قرب البحيرة",r:"وجدت مفتاح سيارة مبللاً، وعلى حلقته قطعة صغيرة تحمل شعاراً تعرفه."},
+{t:"أعود للبحث عن ليلي",f:{searchedForLily:true},tr:1,su:0,cl:0,mem:"البحث عن ليلي",r:"وجدتها خلفك مباشرة. قالت إنها لم تبتعد عنك منذ دخول الغابة."}
+]},
+/* DAY 27 */
+{day:27,img:"bedroom",sp:"ليلي",phase:"الذاكرة",title:"الغرفة التي تتذكر",text:"وجدتما منزلاً صغيراً وسط الغابة. في داخله غرفة نوم تشبه غرفتك تماماً. الكتب في أماكنها، والستائر نفسها، وحتى الساعة المتوقفة عند الوقت الذي بدأت فيه رحلتكم. على السرير هاتفك القديم يضيء برسالة جديدة.",par:"المرسل: أنت.",c:[
+{t:"أفتح الرسالة",f:{openedSelfMessage:true},tr:0,su:2,cl:2,mem:"رسالة من نفسك",r:"كانت الرسالة تقول: «لا تثق باليوم الذي تستيقظ فيه. إنه ليس الصباح الأول»."},
+{t:"أفحص الساعة",f:{checkedFrozenClock:true},tr:0,su:1,cl:1,mem:"الساعة المتوقفة",r:"حين لمست الساعة، تحرك عقرب الثواني مرة واحدة، ثم عاد إلى مكانه."},
+{t:"أطلب من ليلي مغادرة المنزل",f:{leftMemoryHouse:true},tr:1,su:0,cl:0,mem:"مغادرة الغرفة",r:"وافقت ليلي فوراً. قبل خروجكما، سمعت صوتاً من الغرفة يقول: «لقد تأخرتما»."}
+]},
+/* DAY 28 */
+{day:28,img:"door",sp:"أنت",phase:"الاختبار",title:"البابان",text:"في نهاية الممر بابان متشابهان. خلف الأول تسمع صوت عائلتك يتحدثون داخل السيارة. وخلف الثاني تسمع ليلي تبكي وتطلب منك ألا تتركها. وقفت ليلي بجانبك، لكنها لم تصدر أي صوت.",par:"أي الصوتين حقيقي؟",c:[
+{t:"أفتح باب العائلة",f:{choseFamilyDoor:true},tr:0,su:1,cl:1,mem:"باب العائلة",r:"رأيت مقاعد السيارة فارغة، لكن صوت والدتك استمر يناديك من مكان بعيد."},
+{t:"أفتح باب ليلي",f:{choseLilyDoor:true},tr:1,su:1,cl:1,mem:"باب ليلي",r:"وجدت غرفة خالية، وعلى الأرض رسالة بخط ليلي: «أنا لست دائماً من تسمعه»."},
+{t:"لا أفتح أياً منهما",f:{refusedTwoDoors:true},tr:1,su:0,cl:1,mem:"رفض البابين",r:"ظهر باب ثالث في نهاية الممر. لم يكن موجوداً قبل لحظة."}
+]},
+/* DAY 29 */
+{day:29,img:"hallway",sp:"ليلي",phase:"الانقسام",title:"ليلي الأخرى",text:"ظهر شخص يشبه ليلي تماماً عند نهاية الممر. كانت ترتدي الملابس نفسها، وتملك النظرة نفسها. قالت لك: «ابتعد عنها. أنا ليلي الحقيقية». أما ليلي التي بجانبك فقالت: «لا تستمع إليها».",par:"واحدة منهما فقط تستطيع أن تكون هنا.",c:[
+{t:"أطلب من كل واحدة ذكر ذكرى مشتركة",f:{testedTwoLilys:true},tr:1,su:1,cl:2,mem:"اختبار الذكريات",r:"ذكرت الأولى تفاصيل اليوم الأول، والثانية ذكرت شيئاً حدث قبل أن تلتقيا. كلتاهما تعرف أكثر مما ينبغي."},
+{t:"أثق بليلي التي رافقتني",f:{trustedOriginalLily:true},tr:2,su:0,cl:0,mem:"اختيار ليلي",r:"أمسكت ليلي بيدك. اختفت الأخرى، لكن صوتها ظل يقول: «ستندم على اختيارك»."},
+{t:"أبتعد عن الاثنتين",f:{rejectedBothLilys:true},tr:-1,su:2,cl:1,mem:"رفض النسختين",r:"تراجعتا في اللحظة نفسها، ثم اختفتا معاً. بقيت وحدك في الممر."}
+]},
+/* DAY 30 */
+{day:30,img:"secret",sp:"أنت",phase:"الحقيقة",title:"اليوم الثلاثون",text:"وجدت تقويماً على الجدار. كانت الأيام من 1 إلى 29 مشطوبة، أما اليوم الثلاثون فكان محاطاً بدائرة حمراء. تحت التاريخ جملة: «إذا وصلت إلى هنا، فقد بدأ الحلم يتذكر صاحبه». شعرت بصداع مفاجئ، وسمعت صوت محرك سيارة.",par:"هل أنا نائم؟",c:[
+{t:"أقرأ كل ما كُتب على التقويم",f:{readCalendar:true},tr:0,su:1,cl:2,mem:"تقويم الأيام",r:"وجدت أسماء أماكن زرتها في الغابة، وبجانب كل اسم تاريخ لا يتطابق مع أي يوم مررت به."},
+{t:"أبحث عن مصدر صوت المحرك",f:{searchedEngineSound:true},tr:0,su:2,cl:1,mem:"صوت المحرك",r:"قادك الصوت إلى باب مغلق. من خلفه سمعت أحد أفراد عائلتك يقول: «أين هو؟»."},
+{t:"أخبر ليلي أنني أريد الاستيقاظ",f:{wantedToWake:true},tr:1,su:0,cl:1,mem:"الرغبة في الاستيقاظ",r:"قالت ليلي: «ربما لا تحتاج إلى الاستيقاظ... ربما تحتاج فقط إلى التذكر»."}
+]},
+/* DAY 31 */
+{day:31,img:"road",sp:"أنت",phase:"العودة",title:"الطريق إلى السيارة",text:"بعد أيام من الدوران، ظهر الطريق الرئيسي أخيراً. وفي نهايته كانت سيارة عائلتك متوقفة. أضواؤها مضاءة، والأبواب مفتوحة. لكن لا أحد في الداخل. على المقعد الأمامي ورقة كتب عليها: «لا تصعد قبل أن تعرف من يقود».",par:"السيارة التي بدأ منها كل شيء.",c:[
+{t:"أفحص السيارة من الخارج",f:{inspectedFamilyCar:true},tr:0,su:0,cl:2,mem:"فحص السيارة",r:"وجدت آثار أقدام حول السيارة، لكنها تبدأ من داخلها وتتجه إلى الغابة."},
+{t:"أنادي أفراد عائلتي",f:{calledFamily:true},tr:0,su:1,cl:1,mem:"نداء العائلة",r:"جاءك صوت والدتك من المقعد الخلفي، لكن المقعد كان فارغاً."},
+{t:"أطلب من ليلي أن تشرح",f:{askedLilyAboutCar:true},tr:1,su:1,cl:1,mem:"سؤال السيارة",r:"قالت ليلي: «هذه ليست المرة الأولى التي تصل فيها إلى هنا. لكنك في كل مرة تنسى»."}
+]},
+/* DAY 32 */
+{day:32,img:"inside",sp:"ليلي",phase:"المواجهة",title:"المقعد الخلفي",text:"فتحت الباب الخلفي. وجدت حقيبة رحلتك، وسترة أحد أفراد عائلتك، ودفتر ملاحظات صغيراً. في الصفحة الأخيرة جملة بخطك: «ليلي ليست سبب ما حدث. لكنها تعرف كيف بدأ». رفعت رأسك، فكانت ليلي تنظر إلى الطريق.",par:"أريد الحقيقة كاملة.",c:[
+{t:"أقرأ الدفتر أمام ليلي",f:{readNotebookWithLily:true},tr:1,su:1,cl:2,mem:"دفتر الرحلة",r:"لم تمنعك. وحين وصلت إلى الصفحة الأخيرة، قالت: «هذا ما كنت أخشى أن تتذكره»."},
+{t:"أواجه ليلي مباشرة",f:{confrontedLilyTruth:true},tr:0,su:2,cl:1,mem:"مواجهة الحقيقة",r:"أجابت: «كنت معك، نعم. لكنني لم أكن السبب في ضياع الطريق»."},
+{t:"أحتفظ بالدفتر دون أن أقرأه",f:{keptNotebookUnread:true},tr:1,su:0,cl:0,mem:"الدفتر المغلق",r:"أغلقت الدفتر. قالت ليلي: «حين تكون مستعداً، ستعرف لماذا تركته لك»."}
+]},
+/* DAY 33 */
+{day:33,img:"mirror",sp:"أنت",phase:"الاستيقاظ",title:"صوت من الخارج",text:"بدأت تسمع أصواتاً من خارج الغابة. صوت والدك يناديك، ثم صوت والدتك، ثم صوت شخص يطلب منك فتح عينيك. نظرت إلى السماء، فوجدتها تتحول ببطء إلى سقف مظلم. ليلي قالت: «لا تذهب الآن. لم تنتهِ القصة».",par:"هناك شيء يحاول إيقاظي.",c:[
+{t:"أركز على أصوات عائلتي",f:{focusedFamilyVoices:true},tr:0,su:0,cl:1,mem:"أصوات العائلة",r:"سمعت صوت والدتك بوضوح: «أكرم، هل تسمعني؟». للحظة شعرت أنك تعرف أين أنت."},
+{t:"أتمسك بليلي",f:{heldLilyBeforeWake:true},tr:2,su:0,cl:0,mem:"التمسك بليلي",r:"قالت ليلي: «لا تخف من الحقيقة. حتى لو كانت مؤلمة، فهي طريقك للخروج»."},
+{t:"أبحث عن مصدر الصوت",f:{searchedWakeSource:true},tr:0,su:1,cl:2,mem:"مصدر النداء",r:"وجدت ضوءاً صغيراً بين الأشجار. كان الضوء يومض بإيقاع يشبه جهاز مراقبة داخل سيارة."}
+]},
+/* DAY 34 */
+{day:34,img:"dawn",sp:"ليلي",phase:"الاقتراب",title:"الفجر المستحيل",text:"لأول مرة منذ بداية رحلتك، ظهر ضوء الفجر. الغابة لم تعد مخيفة كما كانت، لكن الظلال بقيت تتحرك عكس اتجاه الشمس. وقفت ليلي أمامك وقالت: «غداً ستتذكر كل شيء. أريدك أن تسمعني قبل أن تحكم عليّ».",par:"ماذا تريدين أن تخبريني؟",c:[
+{t:"أعدها بأن أستمع إليها",f:{promisedLilyListen:true},tr:2,su:0,cl:0,mem:"وعد ليلي",r:"أغمضت ليلي عينيها للحظة، ثم قالت: «شكراً. كنت أنتظر هذا منذ وقت طويل»."},
+{t:"أطلب منها أن تخبرني الآن",f:{demandedTruthNow:true},tr:0,su:2,cl:1,mem:"طلب الحقيقة",r:"قالت: «ليس هنا. المكان يسمع كل شيء، حتى الأفكار التي لا تقولها»."},
+{t:"أصمت وأراقب الغابة",f:{silentAtDawn:true},tr:0,su:1,cl:1,mem:"فجر الغابة",r:"سمعت طيوراً تغرد، لكن أصواتها كانت تكرر جملة واحدة: «اليوم الأخير يقترب»."}
+]},
+/* DAY 35 */
+{day:35,img:"forest",sp:"أنت",phase:"الحقيقة الأولى",title:"من كان معك؟",text:"عند منتصف النهار، وجدت شجرة ضخمة تحمل عشرات الأوراق المعلقة. على كل ورقة تاريخ واسمك. بعضها يعود إلى أيام لم تعشها بعد. وجدت ورقة أخيرة تقول: «في بداية الرحلة، لم تكن ليلي في السيارة». التفت إليها. لم تنكر، ولم تجب.",par:"كل شيء بدأ يتغير.",c:[
+{t:"أطلب من ليلي أن تشرح وجودها",f:{askedLilyOrigin:true},tr:1,su:1,cl:2,mem:"أصل ليلي",r:"قالت: «التقيت بك في الغابة، لكنك كنت تعرف اسمي قبل أن أقوله. لم أفهم ذلك وقتها»."},
+{t:"أبحث عن الأوراق الأقدم",f:{searchedOldLeaves:true},tr:0,su:1,cl:2,mem:"الأوراق القديمة",r:"وجدت ورقة تحمل تاريخاً قديماً جداً، وفيها وصف لرحلة عائلية تشبه رحلتكم حرفياً."},
+{t:"أرفض تصديق ما تقوله الأوراق",f:{rejectedTreeRecords:true},tr:0,su:0,cl:0,mem:"رفض الأوراق",r:"مزقت الورقة الأخيرة. لكن الكلمات ظهرت على جذع الشجرة: «الإنكار لا يغير ما حدث»."}
+]},
+/* DAY 36 */
+{day:36,img:"forest.jpg",sp:"ليلي",phase:"THE LAST WARNING",title:"الرسالة الأخيرة",text:`وجدت ليلي جالسة قرب الشجرة التي تحمل الأوراق القديمة. كانت تمسك ورقة مطوية، وعندما اقتربت أخفتها بسرعة.\n\nسألتها عما تخفيه.\n\nقالت: «هذه آخر رسالة تركتها لك قبل أن تبدأ الرحلة.»\n\nمدت الورقة إليك. كان خطك واضحاً عليها:\n\n«إذا وصلت إلى اليوم السادس والثلاثين، فلا تسمح لها بأن تجعلك تنسى السيارة.»`,par:"ليلي: «لا أريد أن تخسر ما تبقى من ذكرياتك.»",c:[
+{t:"أطلب منها قراءة الرسالة معي",f:{readLastLetter:true},tr:2,cl:1,mem:"الرسالة الأخيرة",r:"قرأت ليلي الكلمات بصوت مرتجف. وعندما وصلت إلى نهايتها، توقفت. كان هناك سطر إضافي لم يكن ظاهراً من قبل: «لقد كانت ليلي هناك منذ البداية»."},
+{t:"أحتفظ بالرسالة وأطلب تفسيراً",f:{keptLastLetter:true},tr:0,su:2,cl:2,mem:"رسالة اليوم 36",r:"قالت ليلي: «كنت معك، لكنني لا أعرف إن كنت الشخص الذي تتذكره الآن». ثم ابتعدت نحو الأشجار."},
+{t:"أمزق الرسالة وأرفض أن أصدقها",f:{destroyedLastLetter:true},tr:0,su:1,cl:0,mem:"الرسالة الممزقة",r:"تطايرت قطع الورقة. لكن الكلمات بقيت محفورة على جذع الشجرة، وكأن الورقة لم تكن سوى نسخة منها."}
+]},
+/* DAY 37 */
+{day:37,img:"old_house.jpg",sp:"الراوي",phase:"THE EMPTY HOME",title:"منزل العائلة",text:`ظهر منزل مألوف بين الأشجار. كان يشبه منزلكم تماماً، حتى لون الباب والشرفة الصغيرة.\n\nدخلت بحذر.\n\nكانت أمي في المطبخ، وأبي يجلس في غرفة المعيشة، وسارة تضحك أمام التلفاز.\n\nلكن لم يلتفت إليك أحد.\n\nناديتهم.\n\nتوقفت سارة عن الضحك، ونظرت إلى مكانك مباشرة.\n\nقالت: «أخي... لماذا تأخرت في الاستيقاظ؟»`,par:"ليلي: «لا تقترب منهم قبل أن تفهم ما تراه.»",c:[
+{t:"أقترب من أمي وأناديها",f:{approachedMother:true},tr:1,su:1,cl:1,mem:"منزل العائلة",r:"رفعت أمك رأسها للحظة. بدت وكأنها تسمعك من مكان بعيد، ثم عادت إلى عملها دون أن تجيب."},
+{t:"أراقب المشهد دون التدخل",f:{watchedFamilyScene:true},tr:0,su:0,cl:3,mem:"مشهد العائلة",r:"لاحظت أن ساعة الحائط متوقفة عند نفس الوقت الذي تعطلت فيه السيارة. أما التلفاز فكان يعرض طريقاً فارغاً وسط الغابة."},
+{t:"أمسك بيد ليلي وأغادر المنزل",f:{leftFamilyHouse:true},tr:2,su:0,cl:0,mem:"مغادرة منزل العائلة",r:"خرجت معها. قالت ليلي: «أعرف أنك تريد البقاء، لكن هذا ليس المكان الذي توجد فيه عائلتك الآن»."}
+]},
+/* DAY 38 */
+{day:38,img:"bedroom.jpg",sp:"الراوي",phase:"THE OLD MEMORY",title:"الغرفة التي بدأت فيها",text:`في نهاية الممر وجدت غرفة نومك القديمة.\n\nكان هاتفك على المكتب، وبجانبه دفتر مدرسي قديم.\n\nفتحته.\n\nوجدت رسومات للغابة، وللمنزل الخشبي، ولفتاة تقف تحت شجرة.\n\nأسفل الرسم كتبت جملة بخطك:\n\n«سأعود إلى ليلي عندما أجد الطريق.»\n\nلم تتذكر أنك كتبتها يوماً.`,par:"هل كانت هذه الذكرى موجودة قبل الرحلة؟",c:[
+{t:"أفحص الدفتر صفحة بعد صفحة",f:{examinedOldNotebook:true},tr:0,su:0,cl:3,mem:"الدفتر القديم",r:"وجدت رسومات مؤرخة قبل سنوات. في كل واحدة كانت الغابة أكبر، بينما كانت الفتاة تظهر في المكان نفسه."},
+{t:"أسأل ليلي عن الرسم",f:{askedAboutDrawing:true},tr:1,su:1,cl:1,mem:"رسم ليلي",r:"قالت: «كنت ترسم المكان قبل أن تزوره. لهذا لم أستغرب عندما رأيتك هنا»."},
+{t:"أغلق الدفتر وأغادر الغرفة",f:{closedOldNotebook:true},tr:1,su:0,cl:0,mem:"الغرفة القديمة",r:"أغلقت الدفتر. سمعت صوت ورقة تُقلب خلفك، وعندما التفت لم يكن هناك أحد."}
+]},
+/* DAY 39 */
+{day:39,img:"radio.jpg",sp:"الراوي",phase:"THE BROADCAST",title:"البث الذي لا يتوقف",text:`عاد صوت الراديو القديم.\n\nهذه المرة لم يكن هناك تشويش.\n\nسمعت المذيع يقول:\n\n«تحديث بشأن العائلة التي فُقدت آثارها بعد حادث على طريق جبلي...»\n\nثم ذكر اسم عائلتك.\n\nتوقفت الكلمات للحظة.\n\n«لا تزال التفاصيل غير واضحة، لكن أحد أفراد العائلة لم يُعثر عليه في المكان.»\n\nانقطع البث.\n\nثم خرج صوتك من الراديو:\n\n«أنا هنا.»`,par:"ليلي: «لا تستمع إلى البث وحده. ابحث عما يخفيه.»",c:[
+{t:"أبحث عن مصدر البث",f:{trackedBroadcast:true},tr:0,su:0,cl:3,mem:"مصدر البث",r:"وجدت سلكاً يمتد خلف الجدار إلى غرفة مغلقة. لم يكن الراديو موصولاً بالكهرباء أصلاً."},
+{t:"أطلب من ليلي أن تشرح ما سمعناه",f:{askedBroadcastLily:true},tr:1,su:1,cl:1,mem:"بث العائلة",r:"قالت: «سمعت هذا الصوت من قبل. لكنه في كل مرة يذكر شخصاً مختلفاً»."},
+{t:"أطفئ الراديو وأبتعد",f:{stoppedBroadcast:true},tr:1,su:0,cl:0,mem:"إيقاف البث",r:"توقف الصوت. وبعد لحظات سمعته يأتي من هاتفك، رغم أن الهاتف كان مغلقاً."}
+]},
+/* DAY 40 */
+{day:40,img:"fog.jpg",sp:"ليلي",phase:"THE FORTIETH DAY",title:"أربعون يوماً",text:`وقفتما وسط مساحة مفتوحة في الغابة.\n\nكانت هناك خمسون شمعة مرتبة على الأرض. اشتعلت أربعون منها، وبقيت عشر شموع مطفأة.\n\nقالت ليلي:\n\n«كل شمعة تمثل يوماً.»\n\nسألتها ماذا يحدث عندما تشتعل الأخيرة.\n\nأجابت:\n\n«لن يبقى شيء يمكن إخفاؤه.»\n\nثم أشارت إلى الشمعة رقم أربعين.\n\nكان اسمك مكتوباً عليها.`,par:"ليلي: «أريدك أن تتذكر، لكنني أخشى ما ستراه.»",c:[
+{t:"أشعل الشمعة الأربعين",f:{litFortiethCandle:true},tr:1,su:0,cl:2,mem:"الشمعة الأربعون",r:"اشتعلت الشمعة، وظهر على الأرض مشهد الطريق الجبلي والسيارة. كان هناك ضوء أبيض يملأ المكان."},
+{t:"أسأل ليلي عن الشموع",f:{askedCandles:true},tr:1,su:1,cl:1,mem:"سر الشموع",r:"قالت: «إنها ليست أياماً عشتها كلها. بعضها ذكريات، وبعضها احتمالات لم تحدث»."},
+{t:"أبتعد عن الشموع",f:{avoidedCandles:true},tr:0,su:1,cl:0,mem:"الابتعاد عن الشموع",r:"انطفأت الشموع كلها للحظة، ثم عادت للاشتعال واحدة تلو الأخرى، حتى وصلت إلى رقم واحد وأربعين."}
+]},
+/* DAY 41 */
+{day:41,img:"car.jpg",sp:"الراوي",phase:"THE DRIVER",title:"من كان يقود؟",text:`ظهرت السيارة مرة أخرى.\n\nكانت متوقفة في الطريق نفسه، لكن هذه المرة كان باب السائق مفتوحاً.\n\nاقتربت منها.\n\nعلى المقعد الأمامي وجدت صورة قديمة للعائلة. كان أبي خلف المقود، وأمي بجانبه، وسارة في الخلف.\n\nلكن في الصورة لم يكن هناك مكان لك.\n\nعلى زجاج السيارة كُتبت عبارة:\n\n«من كان يقود عندما انطفأت المصابيح؟»`,par:"تذكّر اللحظة الأولى.",c:[
+{t:"أفحص مقعد السائق",f:{checkedDriverSeat:true},tr:0,su:0,cl:3,mem:"مقعد السائق",r:"وجدت آثاراً على المقعد، وورقة صغيرة تحمل عبارة: «لم يكن المقعد فارغاً عندما وصلت»."},
+{t:"أبحث عن مفاتيح السيارة",f:{searchedCarKeys:true},tr:0,su:1,cl:2,mem:"مفاتيح السيارة",r:"وجدت المفاتيح في جيب باب السائق. كان المفتاح دافئاً، رغم برودة الجو."},
+{t:"أسأل ليلي إن كانت تعرف ما حدث",f:{askedDriverLily:true},tr:1,su:1,cl:1,mem:"سؤال السائق",r:"قالت: «رأيت السيارة تتوقف. لكنني لم أرَ من كان يقودها بعد ذلك»."}
+]},
+/* DAY 42 */
+{day:42,img:"forest.jpg",sp:"الراوي",phase:"THE FIGURE",title:"الشخص الذي يشبهك",text:`رأيت رجلاً يقف عند بداية الطريق.\n\nكان يرتدي ملابسك نفسها.\n\nاقترب خطوة.\n\nكان وجهه يشبه وجهك تماماً، لكن عينيه كانتا هادئتين بشكل غريب.\n\nقال:\n\n«لقد استغرق الأمر وقتاً طويلاً حتى وصلت إلى هنا.»\n\nثم نظر إلى ليلي.\n\n«هل أخبرته أنك كنت تنتظرينه؟»`,par:"ليلي: «لا تتحدث معه. إنه يعرف كيف يقلدك.»",c:[
+{t:"أطلب منه أن يخبرني من يكون",f:{questionedDouble:true},tr:0,su:2,cl:2,mem:"الشخص المشابه",r:"ابتسم وقال: «أنا الشخص الذي بقي في السيارة عندما خرجت أنت». ثم اختفى بين الأشجار."},
+{t:"أقف بجانب ليلي وأرفض الحديث معه",f:{stoodWithLily:true},tr:2,su:0,cl:0,mem:"الوقوف مع ليلي",r:"اختفى الرجل. قالت ليلي: «لم يكن عليك أن تثبت لي شيئاً، لكنني سعيدة أنك لم تتبعه»."},
+{t:"أتبع الرجل من مسافة",f:{followedDouble:true},tr:0,su:1,cl:2,mem:"اتباع الشبيه",r:"وصلت إلى شجرة تحمل مرآة صغيرة. في انعكاسها كان الرجل يقف خلفك، بينما كان الطريق أمامك فارغاً."}
+]},
+/* DAY 43 */
+{day:43,img:"old_house.jpg",sp:"ليلي",phase:"THE CONFESSION",title:"اعتراف ليلي",text:`جلست ليلي أمام النافذة.\n\nلم تكن تنظر إلى الغابة.\n\nقالت:\n\n«هناك شيء لم أخبرك به.»\n\nسكتت قليلاً، ثم تابعت:\n\n«عندما وجدتك في الطريق، كنت تناديني باسمي. لكنني لم أكن قد أخبرتك به بعد.»\n\nسألتها كيف حدث ذلك.\n\nأجابت:\n\n«لأنني سمعتك تناديني قبل أن أراك.»`,par:"ليلي: «ربما لم نلتقِ للمرة الأولى في هذا اليوم.»",c:[
+{t:"أطلب منها أن تكمل اعترافها",f:{heardLilyConfession:true},tr:2,su:0,cl:1,mem:"اعتراف ليلي",r:"قالت: «أتذكر وجهاً آخر لك. كنت تبحث عن طريق للخروج، وكنت أقول لك إن الغابة لن تسمح بذلك بعد»."},
+{t:"أسألها إن كانت تعرفني قبل الحادث",f:{askedPriorMeeting:true},tr:0,su:2,cl:2,mem:"اللقاء السابق",r:"أجابت: «لا أعرف إن كان ذلك حدثاً حقيقياً أم ذكرى من حلم آخر. لكنني أعرف أنني انتظرتك طويلاً»."},
+{t:"أخبرها أنني أريد الحقيقة مهما كانت",f:{demandedFullTruth:true},tr:1,su:1,cl:2,mem:"طلب الحقيقة كاملة",r:"أومأت ليلي. «إذن علينا الذهاب إلى المكان الذي بدأت منه كل هذه الأصوات»."}
+]},
+/* DAY 44 */
+{day:44,img:"basement.jpg",sp:"الراوي",phase:"THE CONTROL ROOM",title:"غرفة الشاشات",text:`قادك الممر إلى غرفة لم ترها من قبل.\n\nكانت الجدران مغطاة بشاشات صغيرة.\n\nكل شاشة تعرض مشهداً مختلفاً من الأيام السابقة: الطريق، المنزل، البحيرة، الكوخ، والنافذة.\n\nفي إحدى الشاشات ظهرت السيارة.\n\nوفي أخرى ظهر سرير أبيض، وأصوات أجهزة بعيدة.\n\nاقتربت من الشاشة الأخيرة.\n\nكان هناك شخص مستلقٍ، ووجهه لا يظهر بوضوح.`,par:"ليلي: «هذه هي الذاكرة التي كنت أحاول إبعادك عنها.»",c:[
+{t:"أفحص الشاشة التي تعرض السيارة",f:{watchedCarScreen:true},tr:0,su:0,cl:3,mem:"شاشة السيارة",r:"رأيت لحظة انطفاء المصابيح، ثم ومضة بيضاء. بعد ذلك اختفى الطريق من الصورة."},
+{t:"أفحص الشاشة الأخيرة",f:{watchedLastScreen:true},tr:0,su:1,cl:3,mem:"الشاشة الأخيرة",r:"اقتربت الصورة قليلاً. سمعت صوتاً بعيداً ينادي اسمك، ثم ظهر ضوء أبيض قوي."},
+{t:"أطلب من ليلي إيقاف الشاشات",f:{stoppedScreens:true},tr:1,su:0,cl:0,mem:"إيقاف الشاشات",r:"أطفأت ليلي الشاشة الرئيسية. قالت: «لن نحتاج إلى هذه الصور بعد الآن. سنذهب إلى المصدر نفسه»."}
+]},
+/* DAY 45 */
+{day:45,img:"road.jpg",sp:"الراوي",phase:"THE LAST ROAD",title:"الطريق الأخير",text:`وجدتما طريقاً مستقيماً يمتد وسط الغابة.\n\nلم تكن هناك أشجار على جانبيه، ولا ضباب، ولا علامات حمراء.\n\nفي نهايته ظهر ضوء أبيض يشبه ضوء الصباح.\n\nقالت ليلي:\n\n«هذا الطريق لا يظهر إلا عندما تتوقف عن الهرب من الذكرى.»\n\nسألتها إن كانت ستأتي معك.\n\nابتسمت بحزن.\n\n«لا أعرف إن كان بإمكاني العبور.»`,par:"الطريق أمامك للمرة الأولى.",c:[
+{t:"أدعو ليلي إلى مرافقتي",f:{invitedLily:true},tr:2,su:0,cl:0,mem:"دعوة ليلي",r:"سارت بجانبك. قالت: «سأذهب معك حتى آخر خطوة أستطيعها»."},
+{t:"أمشي نحو الضوء وحدي",f:{walkedAlone:true},tr:0,su:1,cl:2,mem:"الطريق الأبيض",r:"كلما تقدمت، بدأت أصوات العائلة تصبح أوضح. لكن صوت ليلي ظل خلفك يطلب منك التمهل."},
+{t:"أتوقف وأسألها عما يوجد في النهاية",f:{askedRoadEnd:true},tr:1,su:1,cl:2,mem:"نهاية الطريق",r:"قالت: «ليس وحشاً ولا سراً جديداً. إنها لحظة واحدة لم تستطع ذاكرتك الاحتفاظ بها»."}
+]},
+/* DAY 46 */
+{day:46,img:"car.jpg",sp:"الراوي",phase:"THE CRASH MEMORY",title:"اللحظة البيضاء",text:`عاد صوت المطر.\n\nعاد صوت أبي وهو يتحدث.\n\nعاد ضحك سارة في المقعد الخلفي.\n\nثم اهتزت السيارة.\n\nرأيت الطريق أمامك، والمصابيح وهي تنطفئ، والوجوه التي التفتت في اللحظة نفسها.\n\nبعدها غمر الضوء الأبيض كل شيء.\n\nسمعت صوتاً يقول:\n\n«ابقَ معنا.»\n\nثم عاد صوت آخر:\n\n«استيقظ يا أكرم.»`,par:"هذه هي الذكرى التي كنت تبحث عنها.",c:[
+{t:"أحاول تذكر ما حدث بعد الضوء",f:{rememberedAfterLight:true},tr:0,su:0,cl:3,mem:"ما بعد الضوء",r:"ظهرت صورة متقطعة لمكان هادئ، وأصوات عائلتك قريبة منك. لم تستطع تمييز كل التفاصيل، لكنك عرفت أنك لم تعد في الطريق."},
+{t:"أتمسك بذكرى عائلتي",f:{heldFamilyMemory:true},tr:1,su:0,cl:1,mem:"ذكرى العائلة",r:"تذكرت يد أمك وهي تمسك بيدك، وصوت أبي وهو يناديك. شعرت أن الأصوات لم تكن بعيدة كما ظننت."},
+{t:"ألتفت للبحث عن ليلي",f:{searchedForLilyMemory:true},tr:2,su:0,cl:1,mem:"البحث عن ليلي",r:"كانت ليلي واقفة عند حافة الضوء. قالت: «الآن بدأت تتذكر. لا تجعل الخوف يمنعك من إكمال الطريق»."}
+]},
+/* DAY 47 */
+{day:47,img:"fog.jpg",sp:"ليلي",phase:"THE GOODBYE",title:"ما الذي تبقى؟",text:`جلست ليلي على حجر قرب الطريق.\n\nكان الضباب يتلاشى ببطء.\n\nقالت:\n\n«كنت أظن أنني أستطيع إبقاءك هنا حتى تجد الإجابة بنفسك.»\n\nسألتها لماذا فعلت ذلك.\n\nأجابت:\n\n«لأنني كنت أخشى أن تختفي الذكرى عندما تستيقظ.»\n\nثم نظرت إلى الضوء.\n\n«لكن الذكرى ليست المكان. أنت تستطيع أن تتذكر دون أن تبقى هنا.»`,par:"ليلي: «هل ستتذكرني عندما تعود؟»",c:[
+{t:"أعدها بأنني لن أنسى ما تعلمته",f:{promisedRemember:true},tr:3,su:0,cl:0,mem:"وعد التذكر",r:"ابتسمت ليلي. «هذا كل ما أردته. لا أريدك أن تبقى في الغابة من أجلي»."},
+{t:"أسألها إن كانت حقيقية",f:{askedIfReal:true},tr:0,su:1,cl:2,mem:"سؤال حقيقة ليلي",r:"قالت: «لا أعرف كيف تجيب عن هذا السؤال. لكن ما شعرت به هنا كان حقيقياً بالنسبة إليك»."},
+{t:"أطلب منها أن تأتي معي",f:{askedLilyToLeave:true},tr:2,su:0,cl:0,mem:"طلب الرحيل",r:"نظرت إلى الطريق طويلاً. «سأحاول. لكن عليك أن تكمل حتى لو لم ترني في النهاية»."}
+]},
+/* DAY 48 */
+{day:48,img:"forest.jpg",sp:"الراوي",phase:"THE FINAL SIGNS",title:"الغابة تتلاشى",text:`بدأت الأشجار تختفي واحدة تلو الأخرى.\n\nالمنزل الخشبي صار شفافاً.\n\nالبحيرة لم تعد تعكس الغرفة.\n\nحتى العلامات الحمراء على الجذوع اختفت.\n\nبقيت شجرة واحدة تحمل خمسين علامة.\n\nكانت العلامة التاسعة والأربعون مضيئة.\n\nأما الأخيرة فكانت فارغة.\n\nسمعت صوتاً من خلف الشجرة:\n\n«اختر ما ستأخذه معك.»`,par:"كل ما رأيته يقترب من نهايته.",c:[
+{t:"أبحث عن آخر أثر لعائلتي",f:{lastFamilyTrace:true},tr:0,su:0,cl:2,mem:"آخر أثر للعائلة",r:"وجدت سوار سارة قرب جذع الشجرة. كان جافاً ودافئاً، كأنه وُضع هناك للتو."},
+{t:"أبحث عن ليلي",f:{lastLilySearch:true},tr:2,su:0,cl:0,mem:"آخر بحث عن ليلي",r:"وجدتها قرب الطريق الأبيض. لم تقل شيئاً، لكنها أشارت إلى العلامة الأخيرة."},
+{t:"أقف أمام العلامة الأخيرة",f:{facedFinalMark:true},tr:0,su:0,cl:3,mem:"العلامة الأخيرة",r:"ظهرت كتابة تحت العلامة: «لم تكن الأيام الخمسون سجناً. كانت طريقاً إلى الذاكرة»."}
+]},
+/* DAY 49 */
+{day:49,img:"road.jpg",sp:"الراوي",phase:"THE LAST NIGHT",title:"الليلة التاسعة والأربعون",text:`لم يبقَ من الغابة سوى الطريق والمنزل البعيد.\n\nكانت السماء ساكنة، والضباب قد اختفى.\n\nوقفت ليلي أمامك.\n\nقالت:\n\n«غداً ستستيقظ. لكن قبل ذلك أريدك أن تختار كيف تتذكر هذه الرحلة.»\n\nمدت يدها نحوك.\n\n«لا توجد إجابة مثالية. هناك فقط ما ستأخذه معك.»`,par:"ليلي: «هذه آخر ليلة لنا هنا.»",c:[
+{t:"أشكرها على مرافقتي وأتجه نحو الضوء",f:{lastNightChoice:"light"},tr:2,su:0,cl:0,mem:"وداع الطريق",r:"قالت ليلي: «إذن لا تنظر خلفك. هذه المرة الطريق حقيقي»."},
+{t:"أطلب منها أن تبقى حتى النهاية",f:{lastNightChoice:"lily"},tr:3,su:0,cl:0,mem:"البقاء مع ليلي",r:"قالت: «سأبقى في ذاكرتك، لكن لا تجعل ذلك يمنعك من العودة»."},
+{t:"أطلب منها أن تخبرني بكل ما تعرفه",f:{lastNightChoice:"truth"},tr:0,su:1,cl:3,mem:"الحقيقة الأخيرة",r:"قالت: «الحقيقة ليست في الغابة. إنها في اللحظة التي سبقت ظهورها. غداً ستفهم»."}
+]},
+/* DAY 50 */
+{day:50,img:"dawn.jpg",sp:"ليلي",phase:"THE FINAL DAY",title:"اليوم الأخير",text:`استيقظت في مكان هادئ.\n\nلم يكن هناك مطر، ولا أشجار، ولا أصوات طرقات.\n\nلكن ليلي كانت تقف أمامك للمرة الأخيرة.\n\nخلفها امتد الطريق الأبيض، وفي نهايته ضوء الصباح.\n\nقالت:\n\n«لقد وصلت إلى اليوم الأخير يا أكرم.»\n\nنظرت إليك طويلاً.\n\n«لا أستطيع أن أقرر عنك ما الذي ستتذكره. هذه المرة القرار لك.»\n\nبدأ الضوء يملأ المكان.\n\nثم سمعت صوت عائلتك من بعيد.\n\nكانوا ينادونك.\n\nاقتربت ليلي خطوة أخيرة وقالت:\n\n«حان وقت العودة.»`,par:"اختر ما ستحتفظ به من الأيام الخمسين.",c:[
+{t:"أختار العودة إلى عائلتي، وأحمل ذكرى الغابة معي",f:{finalChoice:"family"},tr:2,su:0,cl:1,mem:"اختيار العودة"},
+{t:"أختار أن أتذكر ليلي وكل ما حدث معها",f:{finalChoice:"lily"},tr:4,su:0,cl:0,mem:"ذكرى ليلي"},
+{t:"أختار مواجهة الحقيقة كاملة مهما كانت",f:{finalChoice:"truth"},tr:0,su:1,cl:4,mem:"اختيار الحقيقة"},
+{t:"أرفض الرحيل وأعود إلى أعماق الغابة",f:{finalChoice:"forest"},tr:0,su:3,cl:0,mem:"رفض الرحيل"}
+]}
+);
+</script>
+</body>
+</html>

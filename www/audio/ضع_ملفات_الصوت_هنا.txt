@@ -1,0 +1,7 @@
+ضع ملفات الصوت الستة هنا لاحقاً.
+forest_wind.mp3
+dark_music.mp3
+whisper.mp3
+footsteps.mp3
+door_creak.mp3
+text_sound.mp3

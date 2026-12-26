@@ -1,0 +1,12 @@
+{
+  "appId": "dz.akram.fiftydays",
+  "appName": "50 Days With Her",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#050609"
+  }
+}
