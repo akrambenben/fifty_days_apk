@@ -295,6 +295,150 @@ button{font:inherit;cursor:pointer}
 </head>
 
 <body>
+<style>
+  #mystery-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 35%, #1d142e 0%, #07070b 72%);
+    color: #f4f1ff;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  #mystery-intro::before {
+    content: "";
+    position: absolute;
+    inset: -35%;
+    background:
+      radial-gradient(circle at 28% 38%, rgba(139, 92, 246, 0.25), transparent 45%),
+      radial-gradient(circle at 74% 66%, rgba(236, 72, 153, 0.16), transparent 50%);
+    filter: blur(34px);
+    animation: fogShift 8s ease-in-out infinite alternate;
+  }
+  #mystery-intro::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+  }
+  @keyframes fogShift {
+    0%   { transform: translate(-4%, -3%) scale(1); }
+    100% { transform: translate(4%, 3%) scale(1.08); }
+  }
+  .intro-card {
+    position: relative;
+    z-index: 2;
+    width: min(88vw, 350px);
+    text-align: center;
+    padding: 24px;
+  }
+  .intro-sigil {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.25);
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    box-shadow: 0 0 28px rgba(139, 92, 246, 0.4);
+    animation: sigilPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes sigilPulse {
+    0%, 100% { transform: scale(0.95); opacity: 0.75; }
+    50%      { transform: scale(1.06); opacity: 1; }
+  }
+  .intro-title {
+    margin: 0;
+    font-size: 1.25rem;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+  }
+  .intro-sub {
+    margin: 8px 0 20px;
+    font-size: 0.85rem;
+    color: rgba(244, 241, 255, 0.7);
+  }
+  .intro-bar-wrap {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  #intro-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #8b5cf6, #ec4899);
+    transition: width 0.22s ease;
+  }
+  #intro-btn {
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+  }
+  #intro-btn:disabled {
+    opacity: 0.65;
+  }
+  #mystery-intro.hide {
+    opacity: 0;
+    transform: scale(1.04);
+    pointer-events: none;
+  }
+</style>
+<div id="mystery-intro">
+  <div class="intro-card">
+    <div class="intro-sigil">✦</div>
+    <h1 class="intro-title">50 DAYS WITH HER</h1>
+    <p class="intro-sub" id="intro-sub">Loading chapter...</p>
+    <div class="intro-bar-wrap"><div id="intro-bar"></div></div>
+    <button id="intro-btn" type="button" disabled>Loading 0%</button>
+  </div>
+</div>
+<script>
+(function() {
+  var bar = document.getElementById("intro-bar");
+  var btn = document.getElementById("intro-btn");
+  var sub = document.getElementById("intro-sub");
+  var box = document.getElementById("mystery-intro");
+  if (!bar || !btn || !box) return;
+  var p = 0;
+  var t = setInterval(function() {
+    p += 12;
+    if (p >= 100) {
+      p = 100;
+      clearInterval(t);
+      if (sub) sub.textContent = "Ready";
+      btn.disabled = false;
+      btn.textContent = "Enter";
+    } else {
+      btn.textContent = "Loading " + p + "%";
+    }
+    bar.style.width = p + "%";
+  }, 180);
+  btn.addEventListener("click", function() {
+    box.classList.add("hide");
+    setTimeout(function() { box.remove(); }, 700);
+  });
+})();
+</script>
+
 <div id="game">
 
  <div id="visual">
